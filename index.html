@@ -792,6 +792,8 @@ const CONFIG = {
   20: './assets/back/20_JUDGEMENT.webp',
   21: './assets/back/21_THE_WORLD.webp'
   },           // 번호별 후면 이미지: {0:'...', 1:'...', ... 21:'...'}
+  showTopName: false,
+  useRomanOnFront: true,
   frontBackgrounds: {
   0: './assets/background/00_THE_FOOL.webp',
   1: './assets/background/01_THE_MAGICIAN.webp',
@@ -937,10 +939,11 @@ function characterGhost(h){
 }
 function cardFront(a){
   const h=HOLDERS[a.n], known=!!(h&&h.revealed), rh=(a.hue+180)%360;
-  const holderName=known ? (h.name||h.alias||'UNNAMED') : 'UNREVEALED';
+  const holderName=(CONFIG.showTopName && known) ? (h.name||h.alias||'UNNAMED') : '';
+  const labelNum=CONFIG.useRomanOnFront ? a.roman : String(a.n);
   const bg=CONFIG.frontBackgrounds[a.n] || '';
-  const upChar=known&&h.image ? `<img src="${esc(h.image)}" alt="${esc(holderName)}">` : characterGhost(a.hue);
-  const rvChar=known&&h.reversed&&h.reversed.image ? `<img src="${esc(h.reversed.image)}" alt="${esc(holderName)} (역방향)">` : upChar;
+  const upChar=known&&h.image ? `<img src="${esc(h.image)}" alt="${esc(h.name||h.alias||a.title)}">` : characterGhost(a.hue);
+  const rvChar=known&&h.reversed&&h.reversed.image ? `<img src="${esc(h.reversed.image)}" alt="${esc(h.name||h.alias||a.title)} (역방향)">` : upChar;
   const fv=CONFIG.frameImage ? `;--frame-img:url('${CONFIG.frameImage.replace(/'/g,'%27')}')` : '';
   return `<div class="face front${CONFIG.frameImage?' has-frame':''}" style="--h:${a.hue};--rh:${rh}${fv}">
     <div class="rv-tint"></div>
@@ -948,7 +951,7 @@ function cardFront(a){
     <div class="f-char"><div class="lay up">${upChar}</div><div class="lay dn">${rvChar}</div></div>
     <div class="f-frame"></div>
     <div class="f-top"><div class="f-holder">${esc(holderName)}</div></div>
-    <div class="f-base"><div class="f-name"><b>${a.n}</b>${esc(a.title.toUpperCase())}</div></div>
+    <div class="f-base"><div class="f-name"><b>${esc(labelNum)}</b>${esc(a.title.toUpperCase())}</div></div>
   </div>`;
 }
 
