@@ -428,6 +428,13 @@ footer.end .wrap{display:grid;gap:.5rem}
 .front .f-name{font-family:var(--f-display);font-size:4.8cqw;letter-spacing:.05em;text-transform:uppercase;font-weight:600;color:var(--bone);line-height:1;white-space:nowrap}
 .front .f-name b{color:var(--gold);font-weight:600;margin-right:.32em}
 .front .f-num,.front .f-core,.front .f-win{display:none!important}
+.front.temp-front .f-bg{z-index:0}
+.front.temp-front .f-bg img{width:100%;height:100%;object-fit:cover;display:block}
+.front.temp-front .f-char,.front.temp-front .f-frame,.front.temp-front .rv-tint{display:none!important}
+.front.temp-front .f-top{display:none!important}
+.front.temp-front .f-base{z-index:7;bottom:3.55%;left:16%;right:16%;height:8.4%}
+.front.temp-front .f-name{font-size:4.9cqw;letter-spacing:.065em;text-shadow:0 2px 8px rgba(0,0,0,.78)}
+.front.temp-front .f-name b{min-width:2.15em;margin-right:.38em}
 .stage.is-rev .front .f-top,.stage.is-rev .front .f-base{transform:rotate(180deg)}
 @media (max-width:760px){.front .f-top{top:5.5%;left:18.5%;right:18.5%;height:5%}.front .f-base{bottom:5%;left:15.5%;right:15.5%;height:5.6%}.front .f-holder{font-size:4.7cqw}.front .f-name{font-size:4.9cqw}}
 
@@ -794,6 +801,18 @@ const CONFIG = {
   },           // 번호별 후면 이미지: {0:'...', 1:'...', ... 21:'...'}
   showTopName: false,
   useRomanOnFront: true,
+  tempFronts: {
+    0: './assets/front_temp/00_THE_FOOL.webp',
+    1: './assets/front_temp/01_THE_MAGICIAN.webp',
+    2: './assets/front_temp/02_THE_HIGH_PRIESTESS.webp',
+    3: './assets/front_temp/03_THE_EMPRESS.webp',
+    4: './assets/front_temp/04_THE_EMPEROR.webp',
+    5: './assets/front_temp/05_THE_HIEROPHANT.webp',
+    6: './assets/front_temp/06_THE_LOVERS.webp',
+    7: './assets/front_temp/07_THE_CHARIOT.webp',
+    8: './assets/front_temp/08_STRENGTH.webp',
+    9: './assets/front_temp/09_THE_HERMIT.webp'
+  },
   frontBackgrounds: {
   0: './assets/background/00_THE_FOOL.webp',
   1: './assets/background/01_THE_MAGICIAN.webp',
@@ -941,10 +960,20 @@ function cardFront(a){
   const h=HOLDERS[a.n], known=!!(h&&h.revealed), rh=(a.hue+180)%360;
   const holderName=(CONFIG.showTopName && known) ? (h.name||h.alias||'UNNAMED') : '';
   const labelNum=CONFIG.useRomanOnFront ? a.roman : String(a.n);
+  const tempFront=!known && CONFIG.tempFronts && CONFIG.tempFronts[a.n] ? CONFIG.tempFronts[a.n] : '';
   const bg=CONFIG.frontBackgrounds[a.n] || '';
   const upChar=known&&h.image ? `<img src="${esc(h.image)}" alt="${esc(h.name||h.alias||a.title)}">` : characterGhost(a.hue);
   const rvChar=known&&h.reversed&&h.reversed.image ? `<img src="${esc(h.reversed.image)}" alt="${esc(h.name||h.alias||a.title)} (역방향)">` : upChar;
   const fv=CONFIG.frameImage ? `;--frame-img:url('${CONFIG.frameImage.replace(/'/g,'%27')}')` : '';
+
+  if(tempFront){
+    return `<div class="face front temp-front" style="--h:${a.hue};--rh:${rh}">
+      <div class="f-bg"><img src="${esc(tempFront)}" alt=""></div>
+      <div class="f-top"></div>
+      <div class="f-base"><div class="f-name"><b>${esc(labelNum)}</b>${esc(a.title.toUpperCase())}</div></div>
+    </div>`;
+  }
+
   return `<div class="face front${CONFIG.frameImage?' has-frame':''}" style="--h:${a.hue};--rh:${rh}${fv}">
     <div class="rv-tint"></div>
     <div class="f-bg">${bg?`<img src="${esc(bg)}" alt="">`:''}</div>
