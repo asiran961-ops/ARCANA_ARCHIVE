@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ARCANA ARCHIVE | 메이저 아르카나 세계관</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+KR:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout concept: 관리청 아카이브 파일철 위에 22장의 카드가 놓인 어두운 열람실.
+   본문은 문서처럼 읽히고, 카드와 모달에서만 Mana 광택을 쓴다. 한 가지 룩(다크)을 의도적으로 고정한다. */
+:root{
+  --void:#06050f; --night:#0c0a1b; --plate:#14112a; --plate-2:#1b1736; --line:#2b2650;
+  --gold:#cfa95a; --gold-soft:#8c7541; --bone:#ece5d4; --mist:#a09ab8; --mana:#8793ff; --rev:#d0516f;
+  --acc:var(--gold);
+  --f-display:'Cinzel','Times New Roman',serif;
+  --f-body:'Noto Serif KR','Batang','Apple SD Gothic Neo',serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--void);color:var(--bone);font-family:var(--f-body);font-size:16px;line-height:1.8;font-weight:300;overflow-x:hidden;padding-inline:0;word-break:keep-all;overflow-wrap:break-word}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 40% at 80% 0%,rgba(135,147,255,.10),transparent 70%),radial-gradient(50% 40% at 0% 60%,rgba(207,169,90,.07),transparent 70%),var(--void)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--mana);outline-offset:3px}
+.wrap{width:100%;max-width:1120px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 .9rem}
+h1,h2,h3,h4{margin:0;font-weight:600;line-height:1.3;text-wrap:balance}
+h2{font-size:clamp(1.55rem,3.4vw,2.2rem)}
+h3{font-size:1.2rem}
+p{margin:0 0 1em}
+.lead{font-size:clamp(1.02rem,1.6vw,1.15rem);color:var(--bone);max-width:42rem}
+.muted{color:var(--mist)}
+.mono{font-family:var(--f-mono)}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(6,5,15,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px}
+.brand{font-family:var(--f-body);font-weight:600;letter-spacing:.08em;font-size:.9rem;color:var(--gold);white-space:nowrap}
+.nav ul{display:flex;gap:clamp(12px,3vw,28px);list-style:none;margin:0;padding:0}
+.nav a{font-size:.88rem;text-decoration:none;color:var(--mist);padding:.4rem 0;border-bottom:1px solid transparent}
+.nav a:hover{color:var(--bone);border-color:var(--gold-soft)}
+
+/* hero */
+.hero{padding-block:clamp(36px,7vw,80px) clamp(40px,7vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(2.3rem,7vw,4.2rem);letter-spacing:.02em;line-height:1.15;font-weight:600}
+.hero h1 span{display:block;font-family:var(--f-body);font-size:clamp(1.05rem,2.3vw,1.45rem);letter-spacing:.02em;font-weight:300;color:var(--mist);margin-top:.9rem}
+.hero .lead{margin-top:1.4rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.8rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.2rem;border:1px solid var(--gold-soft);background:transparent;color:var(--bone);text-decoration:none;cursor:pointer;font-size:.92rem;letter-spacing:.02em;border-radius:2px;transition:background .2s,border-color .2s}
+.btn:hover{background:rgba(207,169,90,.12);border-color:var(--gold)}
+.btn.solid{background:var(--gold);color:#17120a;border-color:var(--gold);font-weight:600}
+.btn.solid:hover{background:#dcb96d}
+.fan{position:relative;aspect-ratio:1/1.05;max-width:420px;width:100%;margin-inline:auto}
+.fan .fc{position:absolute;width:44%;left:28%;top:6%;aspect-ratio:7/12;filter:drop-shadow(0 22px 34px rgba(0,0,0,.7));animation:float 7s ease-in-out infinite}
+.fan .fc:nth-child(1){transform:translate(-62%,8%) rotate(-12deg);animation-delay:-2s}
+.fan .fc:nth-child(2){transform:translate(0,-2%) rotate(0deg);z-index:2}
+.fan .fc:nth-child(3){transform:translate(62%,8%) rotate(12deg);animation-delay:-4s}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+
+section[id]{scroll-margin-top:56px}
+.fan .fc svg,.fan .fc img{width:100%;height:100%;display:block;border-radius:7px}
+.face>svg,.face>img{width:100%;height:100%;display:block}
+
+/* views */
+.view[hidden]{display:none}
+.view.block{padding-block:clamp(36px,6vw,72px)}
+.nav a[aria-current="page"]{color:var(--bone);border-color:var(--gold)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:1.2rem 0 0;padding:0}
+.tags li{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.06em;color:var(--gold);border:1px solid var(--gold-soft);padding:.2rem .65rem;border-radius:99px}
+.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,20px)}
+.route{display:block;text-decoration:none;background:var(--plate);border:1px solid var(--line);padding:20px;min-width:0;transition:border-color .2s,transform .2s}
+.route:hover{border-color:var(--gold);transform:translateY(-3px)}
+.route b{display:block;font-size:1.1rem;margin-bottom:.3rem;font-weight:600}
+.route span{font-size:.9rem;color:var(--mist);line-height:1.6;display:block}
+.route em{display:block;margin-top:.8rem;font-style:normal;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.kname{margin:0;color:var(--mist);font-size:1rem}
+.vhead{display:grid;gap:.4rem;margin-bottom:clamp(24px,4vw,40px)}
+
+/* world explorer */
+.explorer{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(16px,3vw,36px);align-items:start}
+.map{background:var(--night);border:1px solid var(--line);min-width:0}
+.map svg{display:block;width:100%;height:auto}
+.zbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.zbtns button{border:1px solid var(--line);background:var(--plate);padding:.4rem .85rem;cursor:pointer;border-radius:99px;font-size:.86rem;color:var(--mist)}
+.zbtns button b{font-family:var(--f-mono);font-weight:500;color:var(--gold);margin-right:.35rem}
+.zbtns button[aria-pressed="true"]{border-color:var(--gold);color:var(--bone);background:rgba(207,169,90,.14)}
+.zpanel{position:sticky;top:76px;min-width:0}
+.zpanel .panel{padding:clamp(18px,2.6vw,28px)}
+.zpanel h3{font-size:1.3rem;margin:.2rem 0 .8rem}
+.zpanel .zlead{color:var(--bone);margin-bottom:1rem}
+.zpanel .z-body{display:grid;gap:1rem}
+.zpanel .steps{--cols:3;row-gap:1rem}
+.zpanel .more{font-size:.86rem;color:var(--mist);border-top:1px solid var(--line);padding-top:.8rem}
+.zpanel .more a{color:var(--gold)}
+.mk{cursor:pointer}
+.mk circle{fill:var(--plate-2);stroke:var(--gold);stroke-width:2;transition:fill .2s}
+.mk text{fill:var(--bone);font-family:var(--f-mono);font-size:20px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.mk .zl{fill:var(--mist);font-family:var(--f-body);font-size:16px;font-weight:400}
+.mk:hover circle{fill:#2a2450}
+.mk.on circle{fill:var(--gold)}
+.mk.on text.n{fill:#17120a}
+.mk.on .zl{fill:var(--bone)}
+.mk:focus,.mk:focus-visible{outline:none}
+.mk:focus-visible circle{stroke:var(--mana);stroke-width:4}
+.ln{stroke:var(--gold-soft);stroke-width:1.3;stroke-dasharray:4 6;fill:none;opacity:.8}
+.sea{fill:rgba(60,80,150,.18)}
+.coast{stroke:var(--gold-soft);stroke-width:1.5;fill:none}
+.wave{stroke:rgba(135,147,255,.35);stroke-width:1.2;fill:none}
+.bld{fill:none;stroke:var(--mist);stroke-width:1.2;opacity:.55}
+.gt{fill:rgba(135,147,255,.25);stroke:var(--mana);stroke-width:1.5}
+.glow{fill:url(#gGlow)}
+
+/* spoiler gate */
+.spoil{border:1px dashed var(--rev);background:rgba(208,81,111,.06);padding:clamp(16px,2.4vw,24px)}
+.spoil .warn b{font-family:var(--f-mono);font-weight:500;letter-spacing:.2em;font-size:.74rem;color:#f0a3b6;display:block;margin-bottom:.4rem}
+.spoil .warn p{margin:0 0 1rem;color:var(--bone)}
+.spoil .inner{margin-top:1.4rem;display:grid;gap:1.4rem}
+.spoil .inner[hidden]{display:none}
+.btn.rose{border-color:var(--rev);color:#f0a3b6}
+.btn.rose:hover{background:rgba(208,81,111,.14);border-color:#f0a3b6}
+
+/* guide blocks */
+.gblock{margin-top:clamp(36px,5vw,64px)}
+.gblock>h3{font-size:clamp(1.3rem,2.6vw,1.7rem);margin-bottom:.4rem}
+.gblock>.muted{margin-bottom:1.4rem;max-width:42rem}
+.sample{display:inline-block;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.16em;color:var(--gold);border:1px dashed var(--gold-soft);padding:.1rem .45rem;margin-left:.6rem;vertical-align:middle;text-transform:uppercase;font-weight:400}
+.sim{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(16px,3vw,32px);align-items:start}
+.hud{background:var(--plate);border:1px solid var(--gold-soft);padding:clamp(16px,2.4vw,24px);position:relative;min-width:0}
+.hud::after{content:"";position:absolute;inset:5px;border:1px solid var(--line);pointer-events:none}
+.hud .row{display:grid;grid-template-columns:4.5rem minmax(0,1fr) 3.4rem;gap:12px;align-items:center;margin-bottom:.9rem}
+.hud .row.one{grid-template-columns:4.5rem minmax(0,1fr)}
+.hud .lab{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;color:var(--gold)}
+.hud .val{font-family:var(--f-mono);font-size:.82rem;text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:var(--night);border:1px solid var(--line);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;width:var(--v,0%);transition:width .5s ease}
+.bar.mana i{background:linear-gradient(90deg,#5d6bff,#b9c0ff)}
+.bar.fat i{background:linear-gradient(90deg,var(--gold-soft),var(--gold))}
+.bar.fat.hi i{background:linear-gradient(90deg,var(--gold),var(--rev))}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:.74rem;padding:.12rem .6rem;border:1px solid var(--line);border-radius:99px}
+.pill.ok{color:#9be0b8;border-color:#2f6b4c}.pill.warn{color:var(--gold);border-color:var(--gold-soft)}.pill.bad{color:#f0a3b6;border-color:var(--rev)}
+.simmsg{min-height:3.2em;font-size:.92rem;color:var(--bone);margin:.4rem 0 1rem;border-left:2px solid var(--gold);padding-left:.8rem;line-height:1.6}
+.simctl{display:flex;flex-wrap:wrap;gap:8px}
+.log{list-style:none;margin:1rem 0 0;padding:0;font-family:var(--f-mono);font-size:.74rem;color:var(--mist);display:grid;gap:.25rem;min-height:5.2em}
+.legend{display:grid;gap:10px;margin:0}
+.legend dt{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+.legend dd{margin:0 0 .5rem;color:var(--mist);font-size:.92rem;line-height:1.65}
+.legend{grid-template-columns:minmax(0,1fr)}
+.starts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,20px)}
+
+@media (max-width:860px){
+  .explorer,.sim{grid-template-columns:minmax(0,1fr)}
+  .zpanel{position:static}
+  .routes{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .starts{grid-template-columns:minmax(0,1fr)}
+  .hud .row{grid-template-columns:3.8rem minmax(0,1fr) 3rem}
+}
+/* sections */
+section.block{padding-block:clamp(52px,8vw,104px);border-top:1px solid var(--line)}
+.sec-head{display:grid;gap:.4rem;margin-bottom:clamp(28px,4vw,48px)}
+.sec-head .lead{margin-top:.8rem}
+.sub{margin-top:clamp(36px,5vw,64px)}
+.sub>h3{margin-bottom:1rem;display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.sub>h3 small{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;font-weight:400}
+.cols-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,36px)}
+.cols-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,28px)}
+.panel{background:var(--plate);border:1px solid var(--line);padding:clamp(16px,2.4vw,26px);border-radius:3px;min-width:0}
+.panel h4{font-size:1rem;margin-bottom:.6rem;color:var(--bone)}
+.panel p:last-child,.panel ul:last-child{margin-bottom:0}
+.panel.rev{border-color:rgba(208,81,111,.5);background:linear-gradient(180deg,rgba(208,81,111,.07),var(--plate))}
+.panel.rev h4{color:#f0a3b6}
+ul.tick{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+ul.tick li{padding-left:1.1rem;position:relative}
+ul.tick li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
+dl.facts{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.55rem 1.2rem}
+dl.facts dt{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);padding-top:.32rem}
+dl.facts dd{margin:0;min-width:0;overflow-wrap:anywhere}
+
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,20px)}
+.tile{border-left:2px solid var(--gold);padding:.2rem 0 .2rem 1rem;min-width:0}
+.tile b{display:block;font-family:var(--f-display);font-size:clamp(1.6rem,3.6vw,2.4rem);font-weight:600;color:var(--bone);line-height:1.15;letter-spacing:.04em}
+.tile span{font-size:.84rem;color:var(--mist)}
+.cols-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,20px)}
+.panel.s{padding:16px 18px}
+.panel.s h4{margin-bottom:.35rem}
+.panel.s p{font-size:.9rem;color:var(--mist);line-height:1.6;margin:0}
+.rule{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.04em;color:var(--mist);margin:.9rem 0 0;line-height:1.7}
+ul.tick.panel{padding:clamp(16px,2.4vw,26px)}
+dl.facts.panel{display:grid}
+.wv-intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,5vw,64px);align-items:start;padding-bottom:clamp(36px,6vw,64px)}
+.wv-title{font-size:clamp(1.9rem,4.8vw,3.2rem);line-height:1.28;font-weight:600;margin-bottom:1.4rem}
+.wv-p{max-width:38rem;color:var(--bone);margin-bottom:1em}
+.wv-you{color:var(--gold);font-size:1.12rem}
+.cover{border:1px solid var(--gold-soft);background:linear-gradient(180deg,rgba(207,169,90,.06),var(--plate));padding:clamp(18px,2.6vw,28px);position:relative;min-width:0}
+.cover::after{content:"";position:absolute;inset:6px;border:1px solid var(--line);pointer-events:none}
+.cover h4{font-size:1.25rem;margin-bottom:1rem}
+.chapter{display:grid;grid-template-columns:minmax(130px,210px) minmax(0,1fr);gap:clamp(18px,4vw,56px);padding-block:clamp(34px,5vw,60px);border-top:1px solid var(--line)}
+.chapter .no{position:sticky;top:76px;align-self:start}
+.chapter .no b{display:block;font-family:var(--f-display);font-size:clamp(2.4rem,6vw,3.8rem);color:var(--gold);line-height:1;font-weight:600}
+.chapter .no span{display:block;margin-top:.7rem;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;color:var(--mist);line-height:1.6}
+.chapter .body{min-width:0}
+.chapter h3{font-size:clamp(1.35rem,2.8vw,1.9rem);margin-bottom:1rem;font-weight:600}
+.chapter .body>p{max-width:38rem;color:var(--bone)}
+.kws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,20px)}
+.kw{display:flex;gap:14px;align-items:flex-start;background:var(--plate);border:1px solid var(--line);padding:16px;min-width:0}
+.kw .em{flex:none;width:54px;height:54px;border:1px solid var(--gold-soft);display:grid;place-items:center;color:var(--gold)}
+.kw .em svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.kw h4{font-size:1rem;margin-bottom:.25rem}
+.kw p{margin:0;font-size:.88rem;color:var(--mist);line-height:1.6}
+.society{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.4vw,28px);margin-top:1.6rem;align-items:start}
+.society .col{display:grid;gap:12px;min-width:0}
+.society .lab{margin:0;font-size:.7rem;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+.society .mid{align-self:stretch;align-content:start}
+.panel.core{border-color:var(--gold);background:linear-gradient(180deg,rgba(207,169,90,.1),var(--plate));padding:22px}
+.panel.core h4{font-size:1.3rem;margin-bottom:.4rem}
+.panel.core p{color:var(--bone);font-size:.92rem;margin:0}
+.society .arrow{font-size:.82rem;color:var(--mist);text-align:center;border-top:1px dashed var(--gold-soft);padding-top:.7rem}
+/* steps (ordered sequences) */
+ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--cols,6),minmax(0,1fr));gap:0;counter-reset:s;border-top:1px solid var(--gold-soft)}
+ol.steps li{counter-increment:s;position:relative;padding:1.1rem 12px 0 0;min-width:0}
+ol.steps li::before{content:counter(s);position:absolute;top:-9px;left:0;width:17px;height:17px;border-radius:50%;background:var(--void);border:1px solid var(--gold);font-family:var(--f-mono);font-size:.62rem;line-height:15px;text-align:center;color:var(--gold)}
+ol.steps b{display:block;font-weight:600;margin-bottom:.15rem}
+ol.steps span{font-size:.86rem;color:var(--mist);line-height:1.55;display:block}
+ol.steps li.hot b{color:#f0a3b6}
+ol.steps li.hot::before{border-color:var(--rev);color:var(--rev)}
+
+/* ranks */
+.rankline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:.4rem 0 .8rem}
+.rankline i{font-style:normal;font-family:var(--f-mono);min-width:2.1rem;text-align:center;padding:.22rem .5rem;border:1px solid var(--line);background:var(--night);font-size:.85rem}
+.rankline em{color:var(--gold-soft);font-style:normal;font-family:var(--f-mono);font-size:.8rem}
+.rankline i.ex{border-color:var(--rev);color:#f0a3b6}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{border:1px solid var(--line);background:var(--night);padding:.3rem .75rem;font-size:.88rem;border-radius:99px}
+.chips li b{font-weight:600;color:var(--gold)}
+
+/* arcana timeline (to scale, 0–15 years) */
+.tl{position:relative;margin:2.6rem 0 1rem;height:112px}
+.tl .rail{position:absolute;left:0;right:0;top:34px;height:2px;background:var(--line)}
+.tl .span{position:absolute;top:30px;height:10px;background:linear-gradient(90deg,rgba(207,169,90,.55),rgba(135,147,255,.55));border-radius:2px}
+.tl .mk{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-size:.76rem;line-height:1.35;width:92px;color:var(--mist)}
+.tl .mk b{display:block;color:var(--bone);font-family:var(--f-mono);font-weight:500;margin-bottom:2px}
+.tl .mk::after{content:"";display:block;width:1px;height:20px;background:var(--gold);margin:6px auto 0}
+.tl .mk.first{transform:none;text-align:left;width:92px}.tl .mk.first::after{margin-left:0}
+.tl .mk.last{transform:translateX(-100%);text-align:right}.tl .mk.last::after{margin-right:0}
+.tl .mk.down{top:46px;transform:none;text-align:left;width:120px}.tl .mk.down::after{display:none}
+.tl .lbl{position:absolute;top:56px;font-size:.78rem;color:var(--mana);font-family:var(--f-mono);letter-spacing:.06em}
+
+/* card (shared) */
+.card{--h:45;position:relative;display:block;padding:0;border:0;background:none;cursor:pointer;text-align:left;width:100%;perspective:900px;container-type:inline-size}
+.card .ci{position:relative;aspect-ratio:7/12;border-radius:6px;overflow:hidden;transform-style:preserve-3d;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .25s ease,box-shadow .25s ease;
+  box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 0 1px rgba(207,169,90,.25)}
+.card:hover .ci,.card:focus-visible .ci{--ty:-6px;box-shadow:0 18px 38px rgba(0,0,0,.65),0 0 24px hsl(var(--h) 70% 55% / .35),0 0 0 1px var(--gold)}
+.card .ci svg,.card .ci img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.card .ci::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.28),transparent 42%);mix-blend-mode:soft-light}
+.card:hover .ci::after{opacity:1}
+.cap{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-top:10px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;color:var(--mist)}
+.cap b{font-weight:500;color:var(--bone)}
+.cap .st{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.cap .st::before{content:"";width:6px;height:6px;border-radius:50%;border:1px solid var(--gold-soft)}
+.cap .st.on{color:var(--gold)}
+.cap .st.on::before{background:var(--gold);border-color:var(--gold)}
+.bk-g{stroke:var(--gold);fill:none}.bk-s{stroke:var(--gold-soft);fill:none}.bk-f{fill:var(--gold)}.bk-d{fill:var(--gold-soft)}
+
+/* roll */
+.rollbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;margin-bottom:22px;font-size:.88rem;color:var(--mist)}
+.rollbar .count{font-family:var(--f-mono);letter-spacing:.06em}.rollbar .count b{color:var(--gold);font-weight:500}
+.roll{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:clamp(14px,2.2vw,26px) clamp(12px,2vw,22px)}
+.roll>li{list-style:none;min-width:0}
+ul.roll{margin:0;padding:0}
+
+/* card front */
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:7px;overflow:hidden;container-type:inline-size}
+.front{--h:45;background:radial-gradient(120% 80% at 50% 20%,hsl(var(--h) 38% 16%),hsl(var(--h) 40% 5%) 80%);color:var(--bone)}
+.front .f-num{position:absolute;top:5.2%;left:0;right:0;text-align:center;font-family:var(--f-display);font-size:9cqw;letter-spacing:.18em;color:var(--gold);font-weight:600}
+.front .f-win{position:absolute;left:9%;right:9%;top:15.5%;bottom:26%;border:1px solid var(--gold-soft);overflow:hidden;background:hsl(var(--h) 36% 9%)}
+.front .f-win img{width:100%;height:100%;object-fit:cover;display:block}
+.front .f-win svg{width:100%;height:100%;display:block}
+.front .f-win .tag{position:absolute;left:0;right:0;bottom:3%;text-align:center;font-family:var(--f-mono);font-size:3.4cqw;letter-spacing:.2em;color:hsl(var(--h) 40% 70% / .7)}
+.front .f-frame{position:absolute;inset:2.6%;border:1px solid var(--gold);pointer-events:none}
+.front .f-frame::after{content:"";position:absolute;inset:2.4%;border:1px solid var(--gold-soft)}
+.front.has-frame .f-frame{border:0;background:var(--frame-img) center/100% 100% no-repeat}.front.has-frame .f-frame::after{display:none}
+.front .f-base{position:absolute;left:8%;right:8%;bottom:5%;height:17.5%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5cqw;text-align:center}
+.front .f-base svg{width:10cqw;height:10cqw;color:hsl(var(--h) 70% 68%);stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.front .f-name{font-family:var(--f-display);font-size:calc(var(--fs,8)*1cqw);letter-spacing:.14em;text-transform:uppercase;font-weight:600;line-height:1.12;color:var(--bone);text-wrap:balance}
+.front .f-core{font-size:3.7cqw;letter-spacing:.05em;color:var(--mist);line-height:1.2}
+
+.front .rv-tint{position:absolute;inset:0;opacity:0;transition:opacity .9s;background:radial-gradient(120% 80% at 50% 20%,hsl(var(--rh) 40% 16%),hsl(var(--rh) 42% 5%) 80%)}
+.front .lay{position:absolute;inset:0;transition:opacity .9s}
+.front .lay.dn,.front .tag.dn{opacity:0}
+.front .tag{transition:opacity .9s}
+.front .lay>img,.front .lay>svg,.front .fx img{width:100%;height:100%;display:block;object-fit:cover}
+.front .fx{position:absolute;inset:0;filter:grayscale(.55) hue-rotate(160deg) contrast(1.15) brightness(.85)}
+.front .f-base svg{transition:color .9s}
+.stage.is-rev .front{--h:var(--rh)}
+.stage.is-rev .front .rv-tint{opacity:1}
+.stage.is-rev .front .lay.up,.stage.is-rev .front .tag.up{opacity:0}
+.stage.is-rev .front .lay.dn,.stage.is-rev .front .tag.dn{opacity:1}
+.stage.is-rev .front .f-frame{border-color:var(--rev)}
+.stage.is-rev .front .f-num{color:#f0a3b6}
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(4,3,10,.88);backdrop-filter:blur(6px);overflow-y:auto;overscroll-behavior:contain}
+.modal[hidden]{display:none}
+.m-bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) clamp(16px,4vw,32px) 10px;background:linear-gradient(180deg,rgba(4,3,10,.95),rgba(4,3,10,.0))}
+.m-bar .crumb{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.16em;color:var(--mist)}
+.m-bar .ctl{display:flex;gap:8px}
+.ib{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);background:rgba(20,17,42,.8);cursor:pointer;border-radius:50%;font-size:1.1rem;line-height:1}
+.ib:hover{border-color:var(--gold)}
+.sheet{max-width:1040px;margin-inline:auto;padding:8px clamp(16px,4vw,32px) calc(48px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:minmax(220px,320px) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:start}
+.stage{position:sticky;top:76px;min-width:0}
+.tilt{width:100%;transition:transform .9s cubic-bezier(.6,.05,.25,1)}
+.stage.is-rev .tilt{transform:rotate(180deg)}
+.flip{position:relative;width:100%;aspect-ratio:7/12;perspective:1400px}
+.flip-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.5,.05,.2,1)}
+.flip.is-front .flip-in{transform:rotateY(180deg)}
+.flip.nof .flip-in{transition:none}
+.flip .back-face{transform:rotateY(0)}
+.flip .front{transform:rotateY(180deg)}
+.tilt{filter:drop-shadow(0 24px 40px rgba(0,0,0,.7)) drop-shadow(0 0 28px var(--glow,rgba(207,169,90,.25)))}
+.stage.is-rev{--glow:rgba(208,81,111,.38)}
+.hint{margin-top:14px;font-size:.78rem;color:var(--mist);text-align:center;line-height:1.5}
+.dossier{min-width:0}
+.d-head{display:grid;gap:.5rem;margin-bottom:1.4rem}
+.d-head h3{font-family:var(--f-display);font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.d-head .holder{font-size:1.05rem;color:var(--bone)}
+.mode{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px;margin-top:.6rem;width:max-content;max-width:100%;background:var(--night)}
+.mode button{border:0;background:none;padding:.4rem 1rem;border-radius:99px;cursor:pointer;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mist)}
+.mode button[aria-pressed="true"]{background:var(--gold);color:#17120a}
+.mode button.r[aria-pressed="true"]{background:var(--rev);color:#fff}
+.mode button:disabled{opacity:.35;cursor:not-allowed}
+.d-body{display:grid;gap:1.3rem}
+.d-body .panel{background:var(--plate)}
+.quote{font-size:1.1rem;color:var(--bone);border-left:2px solid var(--acc);padding-left:1rem;margin:0}
+.badge{display:inline-block;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.16em;padding:.18rem .55rem;border:1px dashed var(--gold-soft);color:var(--gold);text-transform:uppercase;width:max-content}
+.is-rev-d .quote{border-color:var(--rev)}
+.sealed{text-align:center;padding:2.2rem 1rem;border:1px dashed var(--line);color:var(--mist)}
+.sealed b{display:block;font-family:var(--f-mono);letter-spacing:.3em;color:var(--gold);font-weight:500;margin-bottom:.6rem}
+.note{font-size:.8rem;color:var(--mist);line-height:1.6;border-top:1px solid var(--line);padding-top:.8rem}
+
+/* guide */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.tabs button{border:0;background:none;padding:.7rem 1.1rem;cursor:pointer;color:var(--mist);font-size:.95rem;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--bone);border-color:var(--gold)}
+.tabs button:hover{color:var(--bone)}
+.search{width:100%;max-width:420px;background:var(--night);border:1px solid var(--line);color:var(--bone);padding:.65rem .9rem;font:inherit;border-radius:2px;margin-bottom:20px}
+.search::placeholder{color:var(--mist)}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.term{background:var(--plate);border:1px solid var(--line);padding:14px 16px;min-width:0}
+.term h4{font-size:.98rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .6rem}
+.term h4 small{font-family:var(--f-mono);font-size:.68rem;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-weight:400}
+.term p{margin:.35rem 0 0;font-size:.9rem;color:var(--mist);line-height:1.65}
+.term.hide{display:none}
+details.q{border-bottom:1px solid var(--line)}
+details.q summary{cursor:pointer;padding:1rem 2rem 1rem 0;list-style:none;position:relative;font-weight:400;font-size:1.02rem}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"+";position:absolute;right:.2rem;top:.9rem;font-family:var(--f-mono);color:var(--gold);font-size:1.2rem}
+details.q[open] summary::after{content:"−"}
+details.q .a{padding:0 0 1.2rem;color:var(--mist);max-width:46rem}
+.growth{display:grid;gap:22px}
+.loopnote{display:flex;flex-wrap:wrap;gap:12px 28px;font-size:.88rem;color:var(--mist)}
+.loopnote b{color:var(--bone);font-weight:600}
+.tbl{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%;min-width:520px;font-size:.9rem}
+table.t th,table.t td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+table.t th{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:400}
+table.t td:first-child{white-space:nowrap;color:var(--bone)}
+
+footer.end{border-top:1px solid var(--line);padding-block:40px calc(48px + env(safe-area-inset-bottom,0px));color:var(--mist);font-size:.84rem}
+footer.end .wrap{display:grid;gap:.5rem}
+
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .fan{max-width:340px;order:-1}
+  .cols-3{grid-template-columns:minmax(0,1fr)}
+  .wv-intro,.society{grid-template-columns:minmax(0,1fr)}
+  .kws{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols-4,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  ol.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.4rem;border-top:0}
+  ol.steps li{border-top:1px solid var(--gold-soft)}
+}
+@media (max-width:760px){
+  .cols-2,.terms,.kws{grid-template-columns:minmax(0,1fr)}
+  .chapter{grid-template-columns:minmax(0,1fr);gap:10px}
+  .chapter .no{position:static;display:flex;align-items:baseline;gap:14px}
+  .chapter .no span{margin-top:0}
+  .sheet{grid-template-columns:minmax(0,1fr)}
+  .stage{position:static;width:100%;max-width:240px;margin-inline:auto}
+  dl.facts{grid-template-columns:minmax(0,1fr);gap:.1rem}
+  dl.facts dd{margin-bottom:.6rem}
+  .nav .brand{display:none}
+  .nav ul{width:100%;justify-content:space-between}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .fan .fc{animation:none}
+  .tilt,.flip-in,.card .ci{transition-duration:.01s}
+}
+
+/* 한글 라벨: 자간을 좁혀 자연스럽게 */
+.eyebrow,.route em,.tags li,.society .lab,.legend dt,.hud .lab,dl.facts dt,.cap,.rollbar .count,.m-bar .crumb,.badge,.sample,.spoil .warn b,.mode button,.tl .lbl,table.t th,.term h4 small,.chapter .no span,.rule{letter-spacing:.03em}
+.eyebrow{font-family:var(--f-body);font-weight:600;font-size:.8rem}
+
+
+/* ── REBUILD: front card composition ── */
+.front{overflow:hidden;background:#070714}
+.front .f-bg,.front .f-char,.front .f-frame,.front .rv-tint{position:absolute;inset:0}
+.front .f-bg{z-index:0;background:radial-gradient(90% 70% at 50% 28%,hsl(var(--h) 32% 18%),hsl(var(--h) 38% 6%) 78%);overflow:hidden}
+.front .f-bg img{width:100%;height:100%;object-fit:cover;display:block}
+.front .f-char{z-index:2;display:flex;align-items:flex-end;justify-content:center;padding:12% 5% 10%;overflow:hidden}
+.front .f-char img{width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block}
+.front .f-char .ghost{width:66%;height:74%;align-self:flex-end;opacity:.62;filter:drop-shadow(0 10px 22px rgba(0,0,0,.55))}
+.front .f-frame{z-index:5;pointer-events:none;border:1px solid var(--gold);inset:2.6%}
+.front .f-frame::after{content:"";position:absolute;inset:2.4%;border:1px solid var(--gold-soft)}
+.front.has-frame .f-frame{inset:0;border:0;background:var(--frame-img) center/100% 100% no-repeat}
+.front.has-frame .f-frame::after{display:none}
+.front .f-top,.front .f-base{position:absolute;z-index:6;left:12%;right:12%;text-align:center;pointer-events:none;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.front .f-top{top:4.2%;min-height:8%;display:flex;align-items:center;justify-content:center}
+.front .f-holder{font-family:var(--f-display);font-size:5.6cqw;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--bone);line-height:1.08;text-wrap:balance}
+.front .f-base{bottom:3.8%;height:9.5%;display:flex;align-items:center;justify-content:center}
+.front .f-name{font-family:var(--f-display);font-size:5.6cqw;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--bone);line-height:1.08;white-space:nowrap}
+.front .f-name b{color:var(--gold);font-weight:600;margin-right:.45em}
+.front .f-num,.front .f-core,.front .f-win{display:none!important}
+.stage.is-rev .front .f-top,.stage.is-rev .front .f-base{transform:rotate(180deg)}
+@media (max-width:760px){.front .f-holder,.front .f-name{font-size:6cqw}}
+
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#intro" data-view-link="intro">ARCANA ARCHIVE</a>
+    <ul>
+      <li><a href="#intro" data-view-link="intro">인트로</a></li>
+      <li><a href="#world" data-view-link="world">세계관</a></li>
+      <li><a href="#characters" data-view-link="characters">등장인물</a></li>
+      <li><a href="#guide" data-view-link="guide">플레이 가이드</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. 인트로 -->
+<div class="view" id="v-intro" data-view="intro">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">기점 사태 이후 15년</p>
+        <h1>ARCANA ARCHIVE<span>게이트가 일상이 된 세계와, 스물두 명의 메이저 아르카나</span></h1>
+        <p class="lead">15년 전 인천 앞바다에서 첫 게이트가 발생한 뒤, 게이트와 각성자는 현대 사회의 일부가 되었습니다. 일상은 계속되고, 그 일상 한가운데에는 서로 다른 삶을 살아가는 스물두 명의 메이저 아르카나 홀더가 존재합니다.</p>
+        <ul class="tags"><li>현대 판타지</li><li>헌터물</li><li>각성자</li><li>타로</li><li>게이트 · 던전</li></ul>
+        <div class="cta">
+          <a class="btn solid" href="#world" data-view-link="world">세계 둘러보기</a>
+          <a class="btn" href="#characters" data-view-link="characters">카드 보러 가기</a>
+        </div>
+      </div>
+      <div class="fan" id="fan" aria-hidden="true"></div>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+      <div class="vhead"><p class="eyebrow">WORLD SUMMARY</p><h2>세계의 기본 전제</h2></div>
+      <div class="cols-3">
+        <div class="panel s"><h4>현대 사회는 계속됩니다</h4><p>게이트는 위험하지만 낯선 재난은 아닙니다. 뉴스, 방송, 산업, 보험과 행정까지 게이트와 헌터를 전제로 움직입니다.</p></div>
+        <div class="panel s"><h4>능력에는 비용이 따릅니다</h4><p>일반 각성자는 능력을 사용할수록 마나를 소모하고 신체 피로가 누적됩니다. 무리한 사용은 부상과 후유증으로 이어질 수 있습니다.</p></div>
+        <div class="panel s"><h4>아르카나는 스물두 명뿐입니다</h4><p>각 메이저 아르카나에는 동시에 한 명의 홀더만 존재합니다. 번호는 서열도, 전투력의 순위도 아닙니다.</p></div>
+      </div>
+      <div class="vhead" style="margin-top:clamp(36px,5vw,64px)"><p class="eyebrow">ARCHIVE INDEX</p><h2>아카이브 열람</h2></div>
+      <div class="routes">
+        <a class="route" href="#world" data-view-link="world"><b>세계관</b><span>게이트, 헌터 사회, 관리청과 주요 세력의 구조를 확인합니다.</span><em>WORLD</em></a>
+        <a class="route" href="#characters" data-view-link="characters"><b>아르카나</b><span>0 THE FOOL부터 21 THE WORLD까지, 공개된 홀더 기록을 열람합니다.</span><em>ARCANA</em></a>
+        <a class="route" href="#guide" data-view-link="guide"><b>플레이 가이드</b><span>AI 채팅에서 필요한 기본 규칙과 세계관 용어를 확인합니다.</span><em>GUIDE</em></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- 2. 세계관 -->
+<div class="view block" id="v-world" data-view="world" hidden>
+  <div class="wrap">
+    <div class="vhead">
+      <p class="eyebrow">세계관</p>
+      <h2>세계관 아카이브</h2>
+      <p class="lead">아래 항목을 선택하면 현재 세계의 핵심 구조를 간단히 확인할 수 있습니다.</p>
+    </div>
+    <div class="explorer">
+      <div>
+        <div class="map">
+          <svg viewBox="0 0 800 450" role="group" aria-label="세계 지도. 번호를 눌러 구역을 선택합니다">
+            <defs><radialGradient id="gGlow"><stop offset="0" stop-color="#8793ff" stop-opacity=".5"/><stop offset="1" stop-color="#8793ff" stop-opacity="0"/></radialGradient></defs>
+            <path class="sea" d="M0 0H190C150 80 205 150 160 235C125 305 180 370 150 450H0Z"/>
+            <path class="coast" d="M190 0C150 80 205 150 160 235C125 305 180 370 150 450"/>
+            <path class="wave" d="M30 60q20-12 40 0t40 0M20 140q20-12 40 0t40 0M40 230q20-12 40 0t40 0M20 320q20-12 40 0t40 0M40 400q20-12 40 0t40 0"/>
+            <g class="bld"><rect x="270" y="215" width="30" height="46"/><rect x="306" y="195" width="26" height="66"/><rect x="338" y="225" width="34" height="36"/><rect x="378" y="205" width="24" height="56"/><rect x="290" y="268" width="40" height="22"/><rect x="340" y="268" width="28" height="22"/></g>
+            <circle class="glow" cx="330" cy="82" r="70"/><circle class="glow" cx="470" cy="96" r="60"/>
+            <g><path class="gt" d="M300 70l14 14l-14 14l-14-14z"/><path class="gt" d="M350 56l10 10l-10 10l-10-10z"/><path class="gt" d="M462 84l14 14l-14 14l-14-14z"/><path class="gt" d="M510 60l9 9l-9 9l-9-9z"/></g>
+            <path class="ln" d="M122 225L330 232M330 232L330 105M330 232L420 340M420 340L330 105M420 340L630 175M420 340L670 355"/>
+            <rect x="600" y="140" width="56" height="86" rx="4" fill="none" stroke="var(--gold-soft)" stroke-width="1.5"/><circle cx="628" cy="183" r="14" fill="none" stroke="var(--gold-soft)" stroke-width="1.2"/>
+            <circle cx="670" cy="355" r="40" fill="none" stroke="var(--mist)" stroke-width="1.2" opacity=".6"/><ellipse cx="670" cy="355" rx="18" ry="40" fill="none" stroke="var(--mist)" stroke-width="1.2" opacity=".6"/><path d="M630 355H710" stroke="var(--mist)" stroke-width="1.2" opacity=".6"/>
+            <path d="M406 330l14-10l14 10v18l-14 10l-14-10z" fill="none" stroke="var(--gold)" stroke-width="1.8"/>
+            <g class="mk" data-zone="1" tabindex="0" role="button" aria-label="1 기점 인천 앞바다"><circle cx="122" cy="225" r="22"/><text class="n" x="122" y="226">1</text><text class="zl" x="122" y="266">기점</text></g>
+            <g class="mk" data-zone="2" tabindex="0" role="button" aria-label="2 일상 사회"><circle cx="330" cy="232" r="22"/><text class="n" x="330" y="233">2</text><text class="zl" x="330" y="306">일상 사회</text></g>
+            <g class="mk" data-zone="3" tabindex="0" role="button" aria-label="3 게이트와 던전"><circle cx="330" cy="105" r="22"/><text class="n" x="330" y="106">3</text><text class="zl" x="330" y="146">게이트 · 던전</text></g>
+            <g class="mk" data-zone="4" tabindex="0" role="button" aria-label="4 관리청과 헌터 사회"><circle cx="420" cy="340" r="22"/><text class="n" x="420" y="341">4</text><text class="zl" x="420" y="392">관리청 · 헌터</text></g>
+            <g class="mk" data-zone="5" tabindex="0" role="button" aria-label="5 아르카나"><circle cx="630" cy="175" r="22"/><text class="n" x="630" y="176">5</text><text class="zl" x="630" y="248">아르카나</text></g>
+            <g class="mk" data-zone="6" tabindex="0" role="button" aria-label="6 해외와 국제"><circle cx="670" cy="355" r="22"/><text class="n" x="670" y="356">6</text><text class="zl" x="670" y="416">해외 · 국제</text></g>
+          </svg>
+        </div>
+        <div class="zbtns" id="zbtns" role="group" aria-label="구역 목록"></div>
+      </div>
+      <div class="zpanel" id="zpanel" aria-live="polite"></div>
+    </div>
+
+    <div class="sub">
+      <p class="eyebrow">핵심어</p>
+      <h3 style="margin-bottom:1.2rem;font-size:clamp(1.35rem,2.8vw,1.9rem)">핵심 개념 여섯 가지</h3>
+      <div class="kws" id="kws"></div>
+    </div>
+
+    <div class="sub">
+      <p class="eyebrow">관계도</p>
+      <h3 style="margin-bottom:1.2rem;font-size:clamp(1.35rem,2.8vw,1.9rem)">헌터 사회의 주요 세력</h3>
+      <div class="society">
+        <div class="col">
+          <p class="mono lab">국내 길드</p>
+          <div class="panel s"><h4>태산</h4><p>국내에서 가장 큰 길드예요. 공략, 자원, 장비, 방송까지 다 하고, 좋은 헌터는 적극적으로 데려가요.</p></div>
+          <div class="panel s"><h4>이지스</h4><p>구조와 방어, 재난 현장이 전문이에요. 무엇보다 팀워크를 중요하게 여겨요.</p></div>
+          <div class="panel s"><h4>레굴루스</h4><p>인원은 적지만 실력만큼은 확실한 정예예요. 남들이 실패한 어려운 게이트를 다시 맡아요.</p></div>
+        </div>
+        <div class="col mid">
+          <p class="mono lab">나라</p>
+          <div class="panel core"><h4>관리청</h4><p>각성자 등록, 능력 검사, 게이트 관리, 재난 대응, 길드 감독</p></div>
+          <div class="arrow" aria-hidden="true">길드를 허가하고 관리해요</div>
+        </div>
+        <div class="col">
+          <p class="mono lab">그 밖에</p>
+          <div class="panel s"><h4>독립 헌터</h4><p>길드에 들어가지 않고 일하는 공식 헌터예요. 의뢰를 받거나 그때그때 파티를 꾸려요.</p></div>
+          <div class="panel s"><h4>노멀 프런트</h4><p>각성하지 않은 시민의 목소리를 내는 시민단체예요. 헌터와 대형 길드를 견제해요.</p></div>
+          <div class="panel s"><h4>국제협의회</h4><p>정식 이름은 국제 게이트 대응협의회예요. 큰 게이트 정보를 나누고 여러 나라의 공동 공략을 조율해요.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <p class="eyebrow">연표</p>
+      <h3 style="margin-bottom:1.2rem;font-size:clamp(1.35rem,2.8vw,1.9rem)">카드가 하나둘 나타나기까지</h3>
+      <div class="tl" id="tl" role="img" aria-label="기점 사태부터 지금까지 15년의 연표. 3개월 뒤 첫 카드가 확인됐고, 8년 뒤 스물두 번째 카드가 확인됐어요."></div>
+    </div>
+
+    <div class="sub">
+      <p class="eyebrow">아직 모르는 것</p>
+      <div class="cols-2" style="margin-top:.8rem">
+        <div class="panel s rev"><h4>마나와 기점 사태</h4><p>마나가 어디서 왔는지, 15년 전 그날 무슨 일이 있었는지 아직 아무도 몰라요.</p></div>
+        <div class="panel s rev"><h4>아르카나</h4><p>왜 하필 스물두 장인지, 왜 타로 카드를 닮았는지, 누가 카드의 주인이 되는지도 밝혀지지 않았어요.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. 등장인물 -->
+<div class="view block" id="v-characters" data-view="characters" hidden>
+  <div class="wrap">
+    <div class="vhead">
+      <p class="eyebrow">등장인물</p>
+      <h2>메이저 아르카나 22</h2>
+      <p class="lead">카드를 선택하면 홀더의 공개 기록을 열람할 수 있습니다. 미공개 카드는 기본 정보만 표시됩니다.</p>
+    </div>
+    <div class="rollbar">
+      <span class="count" id="count"></span>
+      <span>공개된 카드에서는 정방향과 역방향 기록을 전환해 확인할 수 있습니다.</span>
+    </div>
+    <ul class="roll" id="roll"></ul>
+  </div>
+</div>
+
+<!-- 4. 플레이 가이드 -->
+<div class="view block" id="v-guide" data-view="guide" hidden>
+  <div class="wrap">
+    <div class="vhead">
+      <p class="eyebrow">플레이 가이드</p>
+      <h2>AI 채팅 플레이 가이드</h2>
+      <p class="lead">이 세계에서 플레이할 때 자주 확인하게 되는 규칙과 용어를 정리했습니다.</p>
+    </div>
+
+    <div class="gblock" style="margin-top:0">
+      <h3>유저 시작점 <span class="sample">예시</span></h3>
+      <p class="muted">{{user}}는 메이저 아르카나가 아닙니다. 아래는 일반적인 시작점 예시이며, 개별 캐릭터 설정에 맞춰 자유롭게 조정할 수 있습니다.</p>
+      <div class="starts">
+        <div class="panel s"><h4>비각성 시민</h4><p>게이트와 헌터가 익숙한 현대 사회를 살아가는 일반 시민입니다. 헌터 업계와 직접 관련이 없어도 이야기에 들어올 수 있습니다.</p></div>
+        <div class="panel s"><h4>막 각성한 사람</h4><p>최근 능력을 각성해 관리청 등록과 능력 검사를 앞두고 있거나 막 마친 상태입니다.</p></div>
+        <div class="panel s"><h4>신입 헌터</h4><p>공식 등록과 능력 검사를 마치고 길드 가입, 독립 활동, 첫 임무 사이에서 선택할 수 있습니다.</p></div>
+        <div class="panel s"><h4>경력 헌터</h4><p>등급과 실전 경험, 장비와 인맥을 이미 갖춘 상태입니다. 길드 소속과 독립 활동 모두 가능합니다.</p></div>
+      </div>
+    </div>
+
+    <div class="gblock">
+      <h3>상태 변화 예시 <span class="sample">SIMULATION</span></h3>
+      <p class="muted">아래 수치는 세계관 규칙을 이해하기 위한 시뮬레이션이며, 실제 캐릭터의 고정 수치 체계를 의미하지 않습니다.</p>
+      <div class="sim">
+        <div class="hud" aria-label="예시 정보창">
+          <div class="row"><span class="lab">마나</span><div class="bar mana" id="bMana"><i></i></div><span class="val" id="vMana">100</span></div>
+          <div class="row"><span class="lab">피로</span><div class="bar fat" id="bFat"><i></i></div><span class="val" id="vFat">0</span></div>
+          <div class="row one"><span class="lab">몸 상태</span><span><span class="pill ok" id="vBody">멀쩡함</span></span></div>
+          <div class="row one"><span class="lab">시간</span><span class="mono" id="vTime" style="font-size:.86rem">1일차 09:00</span></div>
+          <p class="simmsg" id="simMsg" role="status"></p>
+          <div class="simctl">
+            <button class="btn" type="button" id="sUse">능력 쓰기</button>
+            <button class="btn" type="button" id="sRest">8시간 쉬기</button>
+            <button class="btn rose" type="button" id="sForce">무리해서 쓰기</button>
+            <button class="btn" type="button" id="sReset">처음부터</button>
+          </div>
+          <ul class="log" id="simLog" aria-label="지금까지 한 일"></ul>
+        </div>
+        <dl class="legend">
+          <dt>마나</dt><dd>능력을 쓸 때마다 줄어요. 푹 쉬어야 다시 차요.</dd>
+          <dt>피로</dt><dd>몸에 쌓이는 부담이에요. 마나가 돌아와도 피로는 천천히 풀리고, 꽉 차면 쓰러져요.</dd>
+          <dt>몸 상태</dt><dd>마나가 바닥났는데도 억지로 능력을 쓰면 몸이 대신 대가를 치러요. 다치거나 크게 다칠 수 있어요.</dd>
+          <dt>시간</dt><dd>움직이고, 조사하고, 싸우고, 쉬는 데 모두 시간이 들어요. 다친 몸은 하룻밤 사이에 낫지 않아요.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="gblock">
+      <h3>명령어 예시 <span class="sample">OPTIONAL</span></h3>
+      <p class="muted">개별 캐릭터에 명령어 기능이 있을 경우 사용할 수 있는 형식 예시입니다. 공통 세계관의 필수 기능은 아닙니다.</p>
+      <div class="tbl"><table class="t">
+        <thead><tr><th>단축어</th><th>하는 일</th><th>이럴 때 써요</th></tr></thead>
+        <tbody>
+          <tr><td>/상태</td><td>정보창 열기</td><td>마나와 피로가 궁금할 때</td></tr>
+          <tr><td>/휴식</td><td>시간을 들여 쉬기</td><td>지쳤거나 마나가 부족할 때</td></tr>
+          <tr><td>/철수</td><td>임무에서 물러나기</td><td>더 버티면 위험할 때</td></tr>
+        </tbody></table></div>
+    </div>
+
+    <div class="gblock">
+      <h3>궁금할 때 찾아보기</h3>
+      <p class="muted">용어와 등급, 자주 헷갈리는 것을 모았어요. 깊은 설정은 스포일러 경고 뒤에 숨겨 뒀어요.</p>
+      <div class="tabs" role="tablist" id="tabs">
+        <button role="tab" id="t-terms" aria-selected="true" aria-controls="p-terms">용어 사전</button>
+        <button role="tab" id="t-glance" aria-selected="false" aria-controls="p-glance">한눈에 보기</button>
+        <button role="tab" id="t-faq" aria-selected="false" aria-controls="p-faq">헷갈리는 것</button>
+        <button role="tab" id="t-deep" aria-selected="false" aria-controls="p-deep">아르카나 깊이 보기</button>
+      </div>
+      <div role="tabpanel" id="p-terms" aria-labelledby="t-terms">
+        <input class="search" id="q" type="search" placeholder="용어 찾기 (예: 침식, 관리청)" aria-label="용어 찾기">
+        <div class="terms" id="terms"></div>
+        <p class="muted" id="noterm" hidden>찾는 용어가 없어요. 다른 말로 찾아보세요.</p>
+      </div>
+      <div role="tabpanel" id="p-glance" aria-labelledby="t-glance" hidden>
+        <div class="cols-2">
+          <div class="panel"><h4>능력 계통</h4><ul class="chips" id="catChips"></ul><p class="muted" style="font-size:.86rem;margin-top:.8rem">불이나 얼음 같은 속성과 계통은 다른 이야기예요. 두 계통이 섞인 능력도 있어요.</p></div>
+          <div class="panel">
+            <h4>게이트 등급</h4>
+            <div class="rankline"><em>낮음</em><i>F</i><i>E</i><i>D</i><i>C</i><i>B</i><i>A</i><i>S</i><i class="ex">EX</i><em>높음</em></div>
+            <p class="muted" style="font-size:.9rem">위험한 생명체가 있는지, 안이 얼마나 넓은지, 공간이 안정적인지, 침식이 얼마나 빠른지, 특수한 환경이 있는지, 공략이 얼마나 어려운지를 보고 정해요. 등급을 모르는 건 정보가 부족해서일 뿐 EX와는 달라요. EX는 S 바로 위 등급이 아니라, 지금의 방법으로는 감당하기 어려운 예외적인 재난을 뜻해요.</p>
+          </div>
+          <div class="panel">
+            <h4>헌터 등급과 역할</h4>
+            <div class="rankline"><em>낮음</em><i>F</i><i>E</i><i>D</i><i>C</i><i>B</i><i>A</i><i>S</i><em>높음</em></div>
+            <p class="muted" style="font-size:.9rem">등급은 1년에 한 번 다시 받아요. 한계를 넘었거나 능력이 크게 달라졌다면 그때마다 다시 받을 수도 있어요. 기존 방법으로 잴 수 없을 만큼이면 ‘초월판정’이 붙지만, S보다 높은 등급이 새로 생기지는 않아요.</p>
+            <ul class="chips"><li>탱커</li><li>딜러</li><li>서포터</li><li>힐러</li><li>정찰</li></ul>
+            <p class="muted" style="font-size:.84rem;margin-top:.7rem">역할은 계통과 상관없어요. 한 사람이 여러 역할을 맡기도 해요.</p>
+          </div>
+          <div class="panel">
+            <h4>관리청 조직</h4>
+            <ul class="tick"><li>중앙관리본부</li><li>게이트대응국 · 각성자등록국 · 던전조사국</li><li>능력범죄수사국 · 자원관리국</li><li>지역관리본부</li><li>제22관리실: 흔히 ‘아르카나실’이라고 불러요. 메이저 아르카나 홀더만 맡아요.</li></ul>
+          </div>
+          <div class="panel">
+            <h4>임무와 결과</h4>
+            <p>임무는 공략, 구조, 탐사, 호위, 조사, 침식 대응으로 나뉘어요. 결과는 성공, 부분 성공, 실패, 철수, 구조 요청 가운데 하나예요.</p>
+            <p>등급이 높다고 꼭 성공하는 건 아니에요. 능력이 임무에 맞는지, 정보와 준비가 충분한지, 파티와 장비, 환경, 그날 컨디션, 뜻밖의 변수까지 모두 결과를 바꿔요. 그리고 헌터는 죽을 수도 있어요.</p>
+          </div>
+          <div class="panel">
+            <h4>자원과 장비</h4>
+            <p>마나 스톤, 특수 광물, 몬스터 소재, 던전 식물은 한번 밖으로 가지고 나오면 게이트가 닫혀도 남아요.</p>
+            <p>장비는 소재와 내구도, 마나가 얼마나 잘 통하는지, 쓰는 사람과 잘 맞는지에 따라 성능이 달라요. 쓰다 보면 닳고 부서져서 고치거나 바꿔야 하고, 게임처럼 끝없이 강화할 수는 없어요.</p>
+          </div>
+        </div>
+      </div>
+      <div role="tabpanel" id="p-faq" aria-labelledby="t-faq" hidden>
+        <div id="faq" style="max-width:52rem"></div>
+      </div>
+      <div role="tabpanel" id="p-deep" aria-labelledby="t-deep" hidden>
+        <div class="spoil" id="spoilDeep">
+          <div class="warn">
+            <b>스포일러</b>
+            <p>아르카나 홀더의 성장과 카드에 얽힌 깊은 설정이에요. 플레이하며 직접 알아 가고 싶다면 열지 않아도 괜찮아요.</p>
+            <button class="btn rose" type="button" data-spoil="spoilDeep">스포일러 보기</button>
+          </div>
+          <div class="inner" hidden>
+            <p class="lead muted">홀더는 대체로 이런 길을 걸어요. 중간에 되돌아가기도 하고, 끝까지 가지 않는 사람도 있어요.</p>
+            <ol class="steps" style="--cols:4;row-gap:1.8rem" id="flow"></ol>
+            <div class="cols-2">
+              <div class="panel">
+                <h4>정방향과 역방향</h4>
+                <p>정방향은 각성했을 때의 비교적 안정된 모습이에요. 그렇다고 착하거나 완벽하다는 뜻은 아니에요. 질투, 집착, 불안, 오만 같은 결점은 얼마든지 있을 수 있어요.</p>
+                <p>역방향은 카드의 힘이 지나치거나, 모자라거나, 뒤틀리거나, 뒤집힌 모습이에요. 다른 사람이 되는 게 아니라 원래 품고 있던 욕망과 갈등이 일그러져 드러나요. 역방향이라고 다 폭주하거나 집착하는 것도 아니에요.</p>
+              </div>
+              <div class="panel">
+                <h4>되돌아오기와 정립</h4>
+                <p>트리거가 풀리거나, 상황이 정리되거나, 마음이 가라앉거나, 누군가 도와주거나, 스스로 다잡거나, 마나가 바닥나면 정방향으로 돌아와요. 하지만 돌아왔다고 끝난 건 아니에요. 갈등이 남아 있으면 언제든 다시 뒤집혀요.</p>
+                <p>정립은 정방향과 역방향을 모두 이해하고, 자기 뜻대로 다룰 수 있게 된 상태예요. 곁에서 도와줄 수는 있어도 대신해 줄 수는 없어요.</p>
+              </div>
+              <div class="panel">
+                <h4>각성</h4>
+                <p>카드를 얻는 순간과 각성하는 순간은 같아요. 다른 능력으로 먼저 각성한 사람이 나중에 카드를 얻는 일은 없어요.</p>
+              </div>
+              <div class="panel">
+                <h4>카드</h4>
+                <p>카드를 잃어버리거나 멀리 떨어뜨려도 결국 주인에게 돌아와요. 카드를 빼앗아도 그 힘을 쓸 수는 없어요. 진짜로 역방향이 되면 카드가 저절로 거꾸로 돌아가요. 손으로 뒤집는다고 바뀌는 건 없어요.</p>
+              </div>
+            </div>
+            <p class="note">관리청은 홀더를 1년에 한 번 검사할 뿐, 늘 지켜보거나 행동을 막지는 않아요.</p>
+            <button class="btn" type="button" data-spoil="spoilDeep">다시 가리기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer class="end">
+  <div class="wrap">
+    <span class="mono" style="color:var(--gold);letter-spacing:.1em;font-size:.8rem">아르카나 아카이브</span>
+    <span>여기에는 확정된 설정만 담았어요. ‘아직 모르는 것’은 일부러 비워 둔 부분이에요.</span>
+  </div>
+<p class="muted">※ 메이저 아르카나 22인은 모두 NPC이며, {{user}}는 아르카나 홀더로 고정되지 않습니다.</p>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="m-bar">
+    <span class="crumb" id="mCrumb"></span>
+    <div class="ctl">
+      <button class="ib" id="mPrev" aria-label="이전 카드">‹</button>
+      <button class="ib" id="mNext" aria-label="다음 카드">›</button>
+      <button class="ib" id="mClose" aria-label="닫기">✕</button>
+    </div>
+  </div>
+  <div class="sheet">
+    <div class="stage" id="stage">
+      <div class="tilt"><div class="flip" id="flip"><div class="flip-in" id="flipIn"></div></div></div>
+      <p class="hint" id="hint"></p>
+    </div>
+    <div class="dossier" id="dossier"></div>
+  </div>
+</div>
+<script>
+(function(){
+'use strict';
+
+/* ───────────────────────── 설정 ─────────────────────────
+   배포 전에 이미지를 넣을 때는 여기만 고치면 됩니다.
+   frameImage : 카드 전면 프레임 PNG(투명 배경, 중앙 창은 투명) 주소 또는 data: URI
+   sharedBack : 공통 후면 이미지. 현재처럼 22장 후면을 구분할 경우 backImages를 사용
+   frontBackgrounds : 카드별 전면 배경 이미지. 인물은 HOLDERS[n].image, 프레임은 frameImage로 별도 합성합니다.
+   이미지를 비워 두면 기본 도안/그라데이션이 사용됩니다. */
+const CONFIG = {
+  frameImage: './assets/frame/FRONT_FRAME.png',          // 공통 전면 프레임 PNG (투명)
+  sharedBack: '',           // 공통 후면을 쓸 경우
+  backImages: {
+  0: './assets/back/00_THE_FOOL.webp',
+  1: './assets/back/01_THE_MAGICIAN.webp',
+  2: './assets/back/02_THE_HIGH_PRIESTESS.webp',
+  3: './assets/back/03_THE_EMPRESS.webp',
+  4: './assets/back/04_THE_EMPEROR.webp',
+  5: './assets/back/05_THE_HIEROPHANT.webp',
+  6: './assets/back/06_THE_LOVERS.webp',
+  7: './assets/back/07_THE_CHARIOT.webp',
+  8: './assets/back/08_STRENGTH.webp',
+  9: './assets/back/09_THE_HERMIT.webp',
+  10: './assets/back/10_WHEEL_OF_FORTUNE.webp',
+  11: './assets/back/11_JUSTICE.webp',
+  12: './assets/back/12_THE_HANGED_MAN.webp',
+  13: './assets/back/13_DEATH.webp',
+  14: './assets/back/14_TEMPERANCE.webp',
+  15: './assets/back/15_THE_DEVIL.webp',
+  16: './assets/back/16_THE_TOWER.webp',
+  17: './assets/back/17_THE_STAR.webp',
+  18: './assets/back/18_THE_MOON.webp',
+  19: './assets/back/19_THE_SUN.webp',
+  20: './assets/back/20_JUDGEMENT.webp',
+  21: './assets/back/21_THE_WORLD.webp'
+  },           // 번호별 후면 이미지: {0:'...', 1:'...', ... 21:'...'}
+  frontBackgrounds: {
+  0: './assets/background/00_THE_FOOL.webp',
+  1: './assets/background/01_THE_MAGICIAN.webp',
+  2: './assets/background/02_THE_HIGH_PRIESTESS.webp',
+  3: './assets/background/03_THE_EMPRESS.webp',
+  4: './assets/background/04_THE_EMPEROR.webp',
+  5: './assets/background/05_THE_HIEROPHANT.webp',
+  6: './assets/background/06_THE_LOVERS.webp',
+  7: './assets/background/07_THE_CHARIOT.webp',
+  8: './assets/background/08_STRENGTH.webp',
+  9: './assets/background/09_THE_HERMIT.webp',
+  10: './assets/background/10_WHEEL_OF_FORTUNE.webp',
+  11: './assets/background/11_JUSTICE.webp',
+  12: './assets/background/12_THE_HANGED_MAN.webp',
+  13: './assets/background/13_DEATH.webp',
+  14: './assets/background/14_TEMPERANCE.webp',
+  15: './assets/background/15_THE_DEVIL.webp',
+  16: './assets/background/16_THE_TOWER.webp',
+  17: './assets/background/17_THE_STAR.webp',
+  18: './assets/background/18_THE_MOON.webp',
+  19: './assets/background/19_THE_SUN.webp',
+  20: './assets/background/20_JUDGEMENT.webp',
+  21: './assets/background/21_THE_WORLD.webp'
+  }      // 번호별 전면 배경: {0:'...', 1:'...', ... 21:'...'}
+};
+
+/* ───────────────────────── 아르카나 22종 (고정) ───────────────────────── */
+const KO=['광대','마법사','여사제','여황제','황제','교황','연인','전차','힘','은둔자','운명의 수레바퀴','정의','매달린 사람','죽음','절제','악마','탑','별','달','태양','심판','세계'];
+const ARCANA = [
+  [0,'0','The Fool','여정의 원',45],[1,'I','The Magician','무한과 지팡이',20],[2,'II','The High Priestess','기둥과 초승달',225],
+  [3,'III','The Empress','풍요의 기호',140],[4,'IV','The Emperor','네모난 옥좌',5],[5,'V','The Hierophant','삼중 십자',35],
+  [6,'VI','The Lovers','겹친 두 원',330],[7,'VII','The Chariot','전차와 두 바퀴',200],[8,'VIII','Strength','무한과 갈기',28],
+  [9,'IX','The Hermit','등불',260],[10,'X','Wheel of Fortune','운명의 수레바퀴',50],[11,'XI','Justice','저울과 검',175],
+  [12,'XII','The Hanged Man','거꾸로 선 사람',195],[13,'XIII','Death','낫',285],[14,'XIV','Temperance','두 잔과 흐르는 물',165],
+  [15,'XV','The Devil','뒤집힌 오망성',350],[16,'XVI','The Tower','번개 맞는 탑',15],[17,'XVII','The Star','여덟 꼭짓점의 별',210],
+  [18,'XVIII','The Moon','달과 물방울',245],[19,'XIX','The Sun','태양과 광선',42],[20,'XX','Judgement','나팔',20],[21,'XXI','The World','화관과 마름모',150]
+].map(r=>({n:r[0],roman:r[1],title:r[2],core:r[3],hue:r[4],ko:KO[r[0]]}));
+
+/* ───────────────────────── 홀더 기록 (여기를 채우세요) ─────────────────────────
+   키 = 카드 번호(0~21). 항목이 없거나 revealed:false면 전면은 실루엣으로 남습니다.
+   빈 칸은 '—'로 표시됩니다. 복사해서 번호만 바꾸면 됩니다.
+
+   HOLDER_TEMPLATE = {
+     revealed: true,
+     name: '', alias: '',                   // 이름 / 공식 활동명
+     nationality: '', guild: '',            // 국적 / 소속 (독립 헌터 가능)
+     rank: '', category: '', role: '',      // 헌터 등급 / 계통(주·보조) / 역할
+     contact: '',                           // 공식 연락 가능 여부
+     tagline: '',                           // 한 줄 소개
+     principle: '',                         // 아르카나 핵심 원리를 이 홀더가 어떻게 쓰는가
+     abilities: [],                         // 파생 기술·응용 (문자열 목록)
+     appearance: '', note: '',              // 외형·인상 / 공개 가능한 비고
+     image: '',                             // 전면 프레임 안에 들어갈 인물 이미지 (data: URI 또는 주소)
+     reversed: null                         // 공개 가능하면 아래 형태로
+       // { summary:'', image:'',            // image = 역방향 상태일 때 프레임 안에 보일 인물 이미지
+       //   shifts:{ ability:'', output:'', range:'', judgment:'', emotion:'', behavior:'', relation:'' },
+       //   note:'' }
+   }
+*/
+const HOLDERS = {
+  /* 실제 캐릭터 공개 시 카드 번호를 키로 추가하세요. 예: 0:{...} */
+};
+
+/* ───────────────────────── 도안 ───────────────────────── */
+const rays = (cx,cy,r1,r2,k)=>[...Array(k)].map((_,i)=>{const t=i/k*Math.PI*2;return `M${(cx+Math.cos(t)*r1).toFixed(1)} ${(cy+Math.sin(t)*r1).toFixed(1)}L${(cx+Math.cos(t)*r2).toFixed(1)} ${(cy+Math.sin(t)*r2).toFixed(1)}`}).join('');
+const GL = [
+ `<circle cx="50" cy="56" r="26"/><circle cx="50" cy="16" r="4"/>`,
+ `<path d="M50 52C50 38 70 38 70 52C70 66 50 66 50 52C50 38 30 38 30 52C30 66 50 66 50 52Z"/><path d="M50 10V32M50 66V90"/>`,
+ `<path d="M24 14V88M76 14V88"/><path d="M50 34A18 18 0 0 0 50 70A30 30 0 0 1 50 34Z"/>`,
+ `<circle cx="50" cy="38" r="18"/><path d="M50 56V90M36 74H64"/>`,
+ `<path d="M26 88V30H74V88M26 58H74M36 30V14M64 30V14"/>`,
+ `<path d="M50 10V90M38 24H62M32 42H68M26 60H74"/>`,
+ `<circle cx="38" cy="62" r="19"/><circle cx="62" cy="62" r="19"/><path d="M50 8L58 26H42Z"/>`,
+ `<path d="M22 38Q50 10 78 38Z"/><path d="M30 38V66H70V38"/><circle cx="34" cy="76" r="9"/><circle cx="66" cy="76" r="9"/>`,
+ `<path d="M50 30C50 18 68 18 68 30C68 42 50 42 50 30C50 18 32 18 32 30C32 42 50 42 50 30Z"/><circle cx="50" cy="68" r="20"/><path d="M40 62Q50 74 60 62"/>`,
+ `<path d="M38 30H62L68 76H32Z"/><path d="M50 12V30"/><circle cx="50" cy="54" r="7"/><path d="M26 88H74"/>`,
+ `<circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="8"/><path d="${rays(50,50,8,30,8)}"/>`,
+ `<path d="M50 14V86M22 30H78M22 30L12 58H32ZM78 30L68 58H88ZM36 86H64"/>`,
+ `<path d="M20 14H80M50 14V48"/><circle cx="50" cy="62" r="13"/><path d="M44 74L38 90M56 74L62 90"/>`,
+ `<path d="M32 90L62 14"/><path d="M62 14Q96 22 84 56Q80 36 60 28"/>`,
+ `<path d="M16 36H44L38 60H22Z"/><path d="M56 60H84L78 84H62Z"/><path d="M42 40Q58 48 56 64"/>`,
+ `<circle cx="50" cy="52" r="34"/><path d="M50 82L32.4 27.7L78.5 61.3L21.5 61.3L67.6 27.7Z"/>`,
+ `<path d="M36 90V36H64V90M32 36H68M44 36V24H56V36"/><path d="M82 8L68 36H78L62 62"/>`,
+ `<path d="M50 12V88M12 50H88M23 23L77 77M77 23L23 77"/><circle cx="50" cy="50" r="6"/>`,
+ `<path d="M62 14A36 36 0 1 0 62 86A44 44 0 0 1 62 14Z"/><path d="M78 40V40M84 56V56M78 72V72" stroke-width="6"/>`,
+ `<circle cx="50" cy="50" r="16"/><path d="${rays(50,50,24,40,12)}"/>`,
+ `<path d="M18 58L70 34V80Z"/><path d="M80 44L90 36M82 57H94M80 70L90 78"/>`,
+ `<ellipse cx="50" cy="50" rx="26" ry="36"/><circle cx="24" cy="16" r="4"/><circle cx="76" cy="16" r="4"/><circle cx="24" cy="84" r="4"/><circle cx="76" cy="84" r="4"/><path d="M50 38L58 50L50 62L42 50Z"/>`
+];
+const glyphSVG = n => `<svg viewBox="0 0 100 100" aria-hidden="true">${GL[n]}</svg>`;
+
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let uid = 0;
+
+function backSVG(a){
+  const h=a.hue, id='b'+(uid++);
+  let dots='',ticks='';
+  for(let i=0;i<22;i++){
+    const t=i/22*Math.PI*2-Math.PI/2, c=Math.cos(t), s=Math.sin(t);
+    dots += i===a.n
+      ? `<circle cx="${(105+c*66).toFixed(1)}" cy="${(180+s*66).toFixed(1)}" r="4.4" fill="hsl(${h} 72% 68%)"/>`
+      : `<circle cx="${(105+c*66).toFixed(1)}" cy="${(180+s*66).toFixed(1)}" r="1.6" class="bk-d"/>`;
+    ticks += `M${(105+c*78).toFixed(1)} ${(180+s*78).toFixed(1)}L${(105+c*86).toFixed(1)} ${(180+s*86).toFixed(1)}`;
+  }
+  return `<svg viewBox="0 0 210 360" role="img" aria-label="아르카나 카드 후면" preserveAspectRatio="xMidYMid slice">
+  <defs><radialGradient id="${id}" cx="50%" cy="46%" r="75%"><stop offset="0" stop-color="hsl(${h} 42% 19%)"/><stop offset=".7" stop-color="hsl(${h} 44% 8%)"/><stop offset="1" stop-color="hsl(${h} 40% 4%)"/></radialGradient></defs>
+  <rect width="210" height="360" fill="url(#${id})"/>
+  <rect class="bk-g" x="6" y="6" width="198" height="348" rx="8" stroke-width="1.6"/>
+  <rect class="bk-s" x="14" y="14" width="182" height="332" rx="4" stroke-width=".8"/>
+  <path class="bk-d" d="M22 17l5 5l-5 5l-5-5zM188 17l5 5l-5 5l-5-5zM22 333l5 5l-5 5l-5-5zM188 333l5 5l-5 5l-5-5z"/>
+  <path class="bk-s" d="M105 34V91M105 269V326" stroke-dasharray="3 4"/>
+  <path class="bk-f" d="M105 26l-5 9h10zM105 334l-5-9h10z"/>
+  <circle class="bk-s" cx="105" cy="180" r="90" stroke-width=".8"/>
+  <path class="bk-s" d="${ticks}" stroke-width=".8"/>
+  ${dots}
+  <circle class="bk-g" cx="105" cy="180" r="50" stroke-width="1"/>
+  <circle cx="105" cy="180" r="37" fill="hsl(${h} 45% 7%)" stroke="hsl(${h} 70% 62%)" stroke-width="1.4"/>
+  <g transform="translate(77 152) scale(.56)" stroke="hsl(${h} 68% 72%)" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">${GL[a.n]}</g>
+  </svg>`;
+}
+function cardBack(a){
+  const src = CONFIG.backImages[a.n] || CONFIG.sharedBack;
+  return src ? `<img src="${esc(src)}" alt="아르카나 카드 후면">` : backSVG(a);
+}
+
+function silhouette(h,lit){
+  const id='s'+(uid++);
+  return `<svg viewBox="0 0 100 124" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><radialGradient id="${id}" cx="50%" cy="36%" r="70%"><stop offset="0" stop-color="hsl(${h} 40% ${lit?32:20}%)"/><stop offset="1" stop-color="hsl(${h} 40% 6%)"/></radialGradient></defs>
+  <rect width="100" height="124" fill="url(#${id})"/>
+  <circle cx="50" cy="46" r="17" fill="hsl(${h} 34% ${lit?15:4}%)" stroke="hsl(${h} 60% 60% / .35)" stroke-width=".8"/>
+  <path d="M8 124C10 92 28 79 50 79C72 79 90 92 92 124Z" fill="hsl(${h} 34% ${lit?15:4}%)" stroke="hsl(${h} 60% 60% / .35)" stroke-width=".8"/></svg>`;
+}
+function characterGhost(h){
+  const id='g'+(uid++);
+  return `<svg class="ghost" viewBox="0 0 100 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${h} 34% 36% / .72)"/><stop offset="1" stop-color="hsl(${h} 34% 8% / .92)"/></linearGradient></defs>
+    <circle cx="50" cy="38" r="16" fill="url(#${id})"/>
+    <path d="M20 150C21 101 30 76 50 76C70 76 79 101 80 150Z" fill="url(#${id})"/>
+  </svg>`;
+}
+function cardFront(a){
+  const h=HOLDERS[a.n], known=!!(h&&h.revealed), rh=(a.hue+180)%360;
+  const holderName=known ? (h.name||h.alias||'UNNAMED') : 'UNREVEALED';
+  const bg=CONFIG.frontBackgrounds[a.n] || '';
+  const upChar=known&&h.image ? `<img src="${esc(h.image)}" alt="${esc(holderName)}">` : characterGhost(a.hue);
+  const rvChar=known&&h.reversed&&h.reversed.image ? `<img src="${esc(h.reversed.image)}" alt="${esc(holderName)} (역방향)">` : upChar;
+  const fv=CONFIG.frameImage ? `;--frame-img:url('${CONFIG.frameImage.replace(/'/g,'%27')}')` : '';
+  return `<div class="face front${CONFIG.frameImage?' has-frame':''}" style="--h:${a.hue};--rh:${rh}${fv}">
+    <div class="rv-tint"></div>
+    <div class="f-bg">${bg?`<img src="${esc(bg)}" alt="">`:''}</div>
+    <div class="f-char"><div class="lay up">${upChar}</div><div class="lay dn">${rvChar}</div></div>
+    <div class="f-frame"></div>
+    <div class="f-top"><div class="f-holder">${esc(holderName)}</div></div>
+    <div class="f-base"><div class="f-name"><b>${a.n}</b>${esc(a.title.toUpperCase())}</div></div>
+  </div>`;
+}
+
+/* ───────────────────────── 히어로 · 연표 · 칩 ───────────────────────── */
+$('#fan').innerHTML = [0,10,21].map(i=>`<div class="fc">${cardBack(ARCANA[i])}</div>`).join('');
+
+const CATS = [['강화계','몸과 감각, 물건의 성능을 끌어올려요'],['방출계','마나를 밖으로 쏘아 내요'],['구현계','무기나 구조물, 형체를 만들어 내요'],['간섭계','상태나 움직임, 감각, 인식을 건드려요'],['영역계','일정한 범위에 나만의 환경과 규칙을 깔아요'],['회복계','다친 몸과 기능을 되살려요'],['특이계','다른 계통으로는 설명하기 어려운 능력이에요']];
+$('#catChips').innerHTML = CATS.map(c=>`<li><b>${c[0]}</b> ${c[1]}</li>`).join('');
+
+(function(){
+  const pct = y => (y/15*100).toFixed(2)+'%';
+  const mk = (y,t,s,cls)=>`<div class="mk ${cls||''}" style="left:${pct(y)}"><b>${s}</b>${t}</div>`;
+  $('#tl').innerHTML = `<div class="rail"></div><div class="span" style="left:${pct(8)};width:${(7/15*100).toFixed(2)}%"></div>`
+    + mk(0,'기점 사태','그날','first') + mk(0.25,'첫 카드 확인','3개월 뒤','down') + mk(8,'스물두 번째 카드 확인','8년 뒤') + mk(15,'지금','15년 뒤','last')
+    + `<span class="lbl" style="left:calc(${pct(8)} + 10px)">카드가 다 모인 지 약 7년</span>`;
+})();
+
+
+/* 핵심어 */
+const KW=[
+['마나','15년 전부터 세상에 퍼진 초상 에너지예요. 어디서 왔는지는 아무도 몰라요.','<circle cx="50" cy="50" r="14"/><path d="M50 8V26M50 74V92M8 50H26M74 50H92M20 20L33 33M67 67L80 80M80 20L67 33M33 67L20 80"/>'],
+['각성','사람이 마나와 이어져 자기만의 능력을 얻는 일이에요. 언제, 누구에게 올지 미리 알 수 없어요.','<path d="M50 12V88M12 50H88M23 23L77 77M77 23L23 77"/><circle cx="50" cy="50" r="6"/>'],
+['게이트','마나가 뭉쳐서 생긴 공간 이상 현상이에요. 그 안에 던전이 있어요.','<path d="M22 90V46A28 28 0 0 1 78 46V90"/><path d="M36 90V50A14 14 0 0 1 64 50V90"/><path d="M14 90H86"/>'],
+['던전','게이트 안쪽의 독립된 공간이에요. 지형도 몬스터도 그 안에서 생겨나요.','<path d="M16 16H84V84H16Z"/><path d="M30 30H70V70H30Z"/><path d="M43 43H57V57H43Z"/>'],
+['헌터','정식으로 등록하고 능력 검사를 받은 뒤 게이트 일을 하는 각성자예요.','<circle cx="50" cy="50" r="26"/><path d="M50 12V34M50 66V88M12 50H34M66 50H88"/><circle cx="50" cy="50" r="3"/>'],
+['아르카나','광대부터 세계까지 스물두 장의 카드예요. 한 장에 주인은 한 명뿐이에요.','<path d="M30 10H70V90H30Z"/><circle cx="50" cy="50" r="12"/><path d="M50 22V30M50 70V78"/>']
+];
+$('#kws').innerHTML=KW.map(k=>`<article class="kw"><div class="em"><svg viewBox="0 0 100 100" aria-hidden="true">${k[2]}</svg></div><div><h4>${k[0]}</h4><p>${k[1]}</p></div></article>`).join('');
+
+/* ───────────────────────── 카드 목록 ───────────────────────── */
+const roll = $('#roll');
+roll.innerHTML = ARCANA.map(a=>{
+  const on = !!(HOLDERS[a.n] && HOLDERS[a.n].revealed);
+  return `<li><button class="card" type="button" data-n="${a.n}" style="--h:${a.hue}" aria-label="${esc(a.n+' '+a.ko+' ('+a.title+')'+(on?', 공개됨':', 아직 공개되지 않음'))} 열람">
+    <div class="ci">${cardBack(a)}</div>
+    <div class="cap"><b>${a.n} · ${esc(a.ko)}</b><span class="st ${on?'on':''}">${on?'공개':'비공개'}</span></div></button></li>`;
+}).join('');
+$('#count').innerHTML = `공개된 홀더 <b>${ARCANA.filter(a=>HOLDERS[a.n]&&HOLDERS[a.n].revealed).length}</b>명 / 22명`;
+
+$$('.card',roll).forEach(btn=>{
+  const ci = $('.ci',btn);
+  btn.addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch') return;
+    const r = ci.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+    ci.style.setProperty('--mx',(x*100)+'%'); ci.style.setProperty('--my',(y*100)+'%');
+    ci.style.setProperty('--ry',((x-.5)*10).toFixed(1)+'deg'); ci.style.setProperty('--rx',((.5-y)*8).toFixed(1)+'deg');
+  });
+  btn.addEventListener('pointerleave',()=>{ci.style.setProperty('--rx','0deg');ci.style.setProperty('--ry','0deg')});
+  btn.addEventListener('click',()=>openModal(+btn.dataset.n));
+});
+
+/* ───────────────────────── 열람 창 ───────────────────────── */
+const modal=$('#modal'), flip=$('#flip'), flipIn=$('#flipIn'), stage=$('#stage'), dossier=$('#dossier');
+let cur=0, mode='up', lastFocus=null;
+const SHIFT = {ability:'능력 쓰는 방식',output:'힘의 세기',range:'범위',judgment:'판단',emotion:'감정',behavior:'행동',relation:'관계'};
+const dash = v => v ? esc(v) : '<span class="muted">—</span>';
+
+function dossierHTML(a){
+  const h = HOLDERS[a.n], known = !!(h && h.revealed), rev = mode==='rev';
+  const who = known ? esc(h.alias||h.name||'이름 없음') + (h.alias&&h.name?` <span class="muted">· ${esc(h.name)}</span>`:'') : '<span class="muted">아직 공개되지 않은 주인</span>';
+  let body='';
+  if(!known){
+    body = `<div class="sealed"><b>비공개</b>아직 공개되지 않은 카드예요.</div>
+    <div class="panel"><dl class="facts">
+      <dt>카드 번호</dt><dd>${a.n}</dd><dt>카드 이름</dt><dd>${esc(a.title)}</dd><dt>상징</dt><dd>${esc(a.core)}</dd>
+      <dt>주인</dt><dd>있어요. 다만 아직 소개할 수 없어요</dd></dl></div>`;
+  } else if(!rev){
+    body = `${h.sample?'<span class="badge">예시</span>':''}
+    ${h.tagline?`<p class="quote">${esc(h.tagline)}</p>`:''}
+    <div class="panel"><dl class="facts">
+      <dt>이름</dt><dd>${dash(h.name)}</dd><dt>국적</dt><dd>${dash(h.nationality)}</dd><dt>소속</dt><dd>${dash(h.guild)}</dd>
+      <dt>헌터 등급</dt><dd>${dash(h.rank)}</dd><dt>계통</dt><dd>${dash(h.category)}</dd><dt>역할</dt><dd>${dash(h.role)}</dd>
+      <dt>공식 연락</dt><dd>${dash(h.contact)}</dd></dl></div>
+    ${h.principle?`<div class="panel"><h4>능력의 바탕</h4><p>${esc(h.principle)}</p>${(h.abilities&&h.abilities.length)?`<ul class="tick">${h.abilities.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`:''}
+    ${h.appearance?`<div class="panel"><h4>생김새와 인상</h4><p>${esc(h.appearance)}</p></div>`:''}
+    ${h.note?`<p class="note">${esc(h.note)}</p>`:''}`;
+  } else if(h.reversed){
+    const r=h.reversed, sh=Object.keys(SHIFT).filter(k=>r.shifts&&r.shifts[k]);
+    body = `${h.sample?'<span class="badge">예시</span>':''}
+    ${r.summary?`<p class="quote">${esc(r.summary)}</p>`:''}
+    ${sh.length?`<div class="panel rev"><h4>역방향일 때 달라지는 점</h4><dl class="facts">${sh.map(k=>`<dt>${SHIFT[k]}</dt><dd>${esc(r.shifts[k])}</dd>`).join('')}</dl></div>`:''}
+    ${r.note?`<p class="note">${esc(r.note)}</p>`:''}`;
+  } else {
+    body = `<div class="sealed"><b>기록 없음</b>이 카드의 역방향 기록은 아직 공개되지 않았어요.<br><span style="font-size:.85rem">역방향에 얽힌 자세한 이야기는 관리청에서도 일부에게만 공개해요.</span></div>`;
+  }
+  return `<div class="d-head ${rev?'is-rev-d':''}">
+      <p class="eyebrow" style="margin:0;${rev?'color:#f0a3b6':''}">아르카나 기록 · ${a.n} · ${rev?'역방향':'정방향'}</p>
+      <h3 id="mTitle">${esc(a.title)}</h3>
+      <p class="kname">${esc(a.ko)}</p>
+      <p class="holder">${who}</p>
+      <div class="mode" role="group" aria-label="열람 모드">
+        <button type="button" data-mode="up" aria-pressed="${!rev}">정방향</button>
+        <button type="button" class="r" data-mode="rev" aria-pressed="${rev}" ${known?'':'disabled title="공개된 카드만 역방향을 볼 수 있어요"'}>역방향</button>
+      </div></div>
+    <div class="d-body">${body}</div>`;
+}
+
+function paint(reflip){
+  const a = ARCANA[cur];
+  $('#mCrumb').textContent = `아르카나 ${a.n} · ${a.ko}`;
+  stage.classList.toggle('is-rev', mode==='rev');
+  $('#hint').textContent = mode==='rev'
+    ? '지금 역방향 기록을 보고 있어요.'
+    : (HOLDERS[a.n]&&HOLDERS[a.n].revealed ? '' : '아직 공개되지 않아 실루엣만 보여요.');
+  dossier.innerHTML = dossierHTML(a);
+  if(reflip){
+    flip.classList.add('nof'); flip.classList.remove('is-front');
+    flipIn.innerHTML = `<div class="face back-face" style="border-radius:7px;overflow:hidden">${cardBack(a)}</div>${cardFront(a)}`;
+    void flip.offsetWidth; flip.classList.remove('nof');
+    clearTimeout(paint.t); paint.t = setTimeout(()=>flip.classList.add('is-front'),160);
+  }
+}
+function openModal(n){
+  cur=n; mode='up'; lastFocus=document.activeElement;
+  modal.hidden=false; document.body.style.overflow='hidden'; modal.scrollTop=0;
+  paint(true); $('#mClose').focus({preventScroll:true});
+}
+function closeModal(){
+  modal.hidden=true; document.body.style.overflow='';
+  if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+}
+function step(d){ cur=(cur+d+22)%22; mode='up'; modal.scrollTop=0; paint(true); }
+$('#mClose').addEventListener('click',closeModal);
+$('#mPrev').addEventListener('click',()=>step(-1));
+$('#mNext').addEventListener('click',()=>step(1));
+modal.addEventListener('click',e=>{ if(e.target===modal) closeModal(); });
+dossier.addEventListener('click',e=>{
+  const b=e.target.closest('[data-mode]'); if(!b||b.disabled) return;
+  mode=b.dataset.mode; paint(false);
+  const nb=$(`[data-mode="${mode}"]`,dossier); if(nb) nb.focus({preventScroll:true});
+});
+document.addEventListener('keydown',e=>{
+  if(modal.hidden) return;
+  if(e.key==='Escape'){ e.preventDefault(); closeModal(); }
+  else if(e.key==='ArrowLeft'){ step(-1); }
+  else if(e.key==='ArrowRight'){ step(1); }
+  else if(e.key==='Tab'){
+    const f=$$('button:not([disabled])',modal); if(!f.length) return;
+    const first=f[0], last=f[f.length-1];
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+  }
+});
+
+/* ───────────────────────── 가이드 ───────────────────────── */
+const TERMS = [
+['마나','Mana','기점 사태 이후 세상에 퍼진 초상 에너지예요. 어디서 왔는지는 아직 아무도 몰라요.'],
+['각성자','Awakened','마나와 이어져 자기만의 능력이 생긴 사람이에요. 각성자라고 다 헌터가 되는 건 아니에요.'],
+['능력','Ability','각성자마다 가진 고유한 힘이에요. 쓸수록 마나와 체력이 줄고, 무리하면 다쳐요.'],
+['헌터','Hunter','정식으로 등록하고 능력 검사를 받은 뒤 게이트 일을 하는 각성자예요. 위험한 현장 일은 성인이 된 뒤에 해요.'],
+['게이트','Gate','마나가 뭉쳐서 생긴 공간 이상 현상이에요. 다른 세계로 가는 문은 아니에요.'],
+['던전','Dungeon','게이트 안쪽의 독립된 공간이에요. 지형도 몬스터도 그 안에서 생겨나요.'],
+['마나 코어','Mana Core','던전의 심장 같은 곳이에요. 보스를 쓰러뜨리거나 이걸 부수면 클리어예요.'],
+['클리어','Clear','보스를 쓰러뜨리거나 마나 코어를 부수는 거예요. 던전은 바로 사라지지 않고, 빠져나올 시간이 조금 주어져요.'],
+['던전 브레이크','Dungeon Break','몬스터가 현실로 쏟아져 나오는 재난이에요. 작은 사고로 끝나기도 하고, 도시 하나가 흔들리기도 해요.'],
+['침식','Erosion','던전의 환경이 현실로 번져 오는 현상이에요. 브레이크와는 다르고, 함께 일어나기도 해요.'],
+['마나 스톤','Mana Stone','던전에서 캐 오는 자원이에요. 장비, 연구, 회복제, 산업에 두루 쓰이고, 게이트가 닫혀도 사라지지 않아요.'],
+['관리청','국가게이트·각성관리청','각성자 등록, 능력 검사, 헌터 등급, 게이트 관리, 재난 대응을 맡는 나라 기관이에요. 책임자는 관리청장이에요.'],
+['길드','Guild','나라의 허가를 받은 민간 헌터 단체예요. 꼭 들어갈 필요는 없고, 헌터와는 계약으로 맺어져요.'],
+['독립 헌터','프리랜서 헌터','길드에 들어가지 않은 공식 헌터예요. 장비나 보험, 법률 문제를 직접 챙겨야 할 때가 많아요.'],
+['노멀 프런트','Normal Front','각성하지 않은 시민의 목소리를 내는 시민단체예요. 헌터와 대형 길드를 견제하지만, 범죄 조직은 아니에요.'],
+['국제협의회','국제 게이트 대응협의회','여러 나라가 큰 게이트 정보를 나누고 공동 공략을 조율하는 곳이에요. 나라 위에 있는 정부는 아니에요.'],
+['메이저 아르카나','Major Arcana','광대부터 세계까지 스물두 장의 카드예요. 한 장에 주인은 한 명뿐이에요.'],
+['아르카나 홀더','Arcana Holder','아르카나 카드의 주인이에요. 지금은 스물두 장 모두 주인이 있어요.'],
+['실물 카드','','홀더가 실제로 손에 쥘 수 있는 카드예요. 카드를 분석한 자료는 일부에게만 공개돼요.'],
+['정방향','Upright','카드의 힘이 원래대로 드러나는 기본 상태예요.'],
+['역방향','Reversed','카드의 힘이 지나치거나 모자라거나 뒤틀려 드러나는 상태예요. 자세한 사례는 공개되지 않아요.'],
+['제22관리실','아르카나실','관리청에서 메이저 아르카나 홀더만 맡는 부서예요.'],
+['초월판정','','기존 방법으로는 한계를 잴 수 없을 때 붙는 판정이에요. S보다 높은 등급이 생기는 건 아니에요.']
+];
+$('#terms').innerHTML = TERMS.map(t=>`<article class="term" data-k="${esc((t[0]+' '+t[1]+' '+t[2]).toLowerCase())}">${(()=>{const lat=/^[A-Za-z]/.test(t[0]);const main=lat?t[1]:t[0],sub=lat?t[0]:t[1];return `<h4>${esc(main)}${sub?`<small>${esc(sub)}</small>`:''}</h4>`;})()}<p>${esc(t[2])}</p></article>`).join('');
+$('#q').addEventListener('input',e=>{
+  const v=e.target.value.trim().toLowerCase(); let n=0;
+  $$('.term').forEach(el=>{const ok=!v||el.dataset.k.includes(v); el.classList.toggle('hide',!ok); if(ok)n++;});
+  $('#noterm').hidden = n>0;
+});
+
+
+const FAQ = [
+['게이트는 다른 세계로 가는 문인가요?','아니에요. 마나가 뭉쳐서 생긴 공간 이상 현상이고, 그 안의 던전은 바깥과 떨어진 공간이에요. 이세계의 문명이나 유적이 있는 것도 아니에요.'],
+['각성하면 다 헌터가 되나요?','아니에요. 헌터가 될지는 본인이 정해요. 정식으로 등록하고 능력 검사를 받은 뒤 게이트 일을 하는 사람만 헌터라고 불러요.'],
+['미성년자도 헌터로 일할 수 있나요?','미성년 각성자는 등록하고 보호를 받아요. 위험한 현장 일은 성인이 된 뒤부터 할 수 있어요.'],
+['길드에 꼭 들어가야 하나요?','아니에요. 길드 없이 일하는 공식 헌터도 있어요. 이들을 독립 헌터라고 불러요.'],
+['능력을 평소에 써도 되나요?','써도 돼요. 다만 다른 사람의 몸이나 마음, 물건에 영향을 주면 일반 법에 따라 책임을 져야 해요.'],
+['카드 번호가 높을수록 강한가요?','아니에요. 번호는 서열이나 강함과 상관없어요. 아르카나라고 등급이 저절로 높아지지도 않아서, 평범한 S급 헌터가 더 강할 수도 있어요.'],
+['홀더는 사람이 아닌가요?','사람이에요. 다른 종족도, 신 같은 존재도 아니에요.'],
+['홀더 스물두 명은 한 팀인가요?','아니에요. 서로 누가 누군지는 알지만, 하나의 조직이나 모임은 아니에요.'],
+['역방향이 되면 폭주하나요?','꼭 그렇지는 않아요. 역방향일 때 어떻게 달라지는지는 사람마다 달라요.'],
+['던전을 클리어하면 바로 사라지나요?','아니에요. 빠져나올 시간이 조금 주어지고, 그 시간이 지나면 던전이 무너져요. 저절로 밖으로 나와지지 않으니, 제때 못 나오면 실종돼요.'],
+['브레이크와 침식은 같은 건가요?','달라요. 브레이크는 몬스터가 밖으로 나오는 거고, 침식은 던전의 환경이 현실로 번지는 거예요. 따로 일어나기도 하고, 한꺼번에 일어나기도 해요.'],
+['같은 등급이면 같은 등급 게이트를 혼자 깰 수 있나요?','장담할 수 없어요. 헌터 등급과 게이트 등급은 딱 맞아떨어지지 않아요. 능력이 잘 맞는지, 정보와 준비, 파티, 장비, 환경, 그날 컨디션에 따라 결과가 달라져요.'],
+['모든 사건이 아르카나와 관련 있나요?','아니에요. 대부분의 게이트는 평범한 게이트예요. 헌터가 일하고, 방송하고, 훈련하고, 쉬는 평범한 하루도 이 세계의 중요한 모습이에요.']
+];
+$('#faq').innerHTML = FAQ.map(f=>`<details class="q"><summary>${esc(f[0])}</summary><div class="a">${esc(f[1])}</div></details>`).join('');
+
+/* 탭 */
+const tabs = $$('#tabs [role="tab"]');
+function selectTab(t){
+  tabs.forEach(b=>{const on=b===t; b.setAttribute('aria-selected',on); $('#'+b.getAttribute('aria-controls')).hidden=!on;});
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>selectTab(t));
+  t.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length]; selectTab(n); n.focus(); }
+  });
+});
+
+/* 아르카나 심화 흐름 (스포일러 안쪽) */
+const FLOW = [
+['각성','카드를 얻는 순간 각성해요. 처음부터 그 카드의 힘을 써요.'],
+['정방향 성장','비교적 안정된 상태에서 훈련과 실전으로 성장해요.'],
+['성장 정체','정방향만으로는 카드를 다 이해할 수 없어요. 어느 순간 성장이 막히고 힘이 흔들려요.'],
+['트리거 활성','뒤집힐 가능성이 생겨요. 그렇다고 바로 뒤집히지는 않아요.'],
+['고유 트리거','카드의 원리와 그 사람의 깊은 갈등이 맞물리는 순간이에요. 사람마다 달라요.'],
+['역방향','힘이 지나치거나 모자라거나 뒤틀려요. 카드가 저절로 거꾸로 돌아가요.',1],
+['반복과 직면','돌아와도 갈등이 남아 있으면 또 뒤집혀요. 마주해야 넘어설 수 있어요.'],
+['정립','양쪽을 모두 받아들이고 스스로 다룰 수 있게 돼요.']
+];
+$('#flow').innerHTML = FLOW.map(f=>`<li class="${f[2]?'hot':''}"><b>${f[0]}</b><span>${f[1]}</span></li>`).join('');
+
+/* 스포일러 열람 */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-spoil]'); if(!b) return;
+  const box=document.getElementById(b.dataset.spoil), inner=$('.inner',box), warn=$('.warn',box);
+  const open=inner.hidden; inner.hidden=!open; warn.hidden=open;
+  if(!open){ warn.querySelector('button').focus({preventScroll:true}); }
+});
+
+/* 세계 지도 */
+const ZONES = [
+{n:1,name:'기점 · 인천 앞바다',body:`<p class="zlead">15년 전 인천 앞바다에서 최초의 게이트가 확인되었고, 대규모 마나 확산과 함께 최초의 각성자들이 나타났습니다. 이후 이 사건은 ‘기점 사태’라 불립니다.</p>
+  <dl class="facts"><dt>언제</dt><dd>15년 전</dd><dt>어디서</dt><dd>대한민국 인천 앞바다</dd><dt>그 뒤로</dt><dd>게이트와 각성자가 전 세계로 퍼졌어요</dd><dt>아직 모름</dt><dd>마나가 어디서 왔는지, 그날 정확히 무슨 일이 있었는지</dd></dl>`},
+{n:2,name:'일상 사회',body:`<p class="zlead">게이트의 출현은 사회를 바꾸었지만 현대 문명 자체를 붕괴시키지는 않았습니다. 기존의 정부·기업·학교·병원 위에 게이트 대응 체계와 헌터 산업이 새롭게 자리 잡았습니다.</p>
+  <ul class="tick"><li>이제 게이트와 헌터는 누구에게도 낯설지 않아요.</li><li>각성했다고 꼭 헌터가 될 필요는 없어요.</li><li>위험이 낮은 게이트는 허가를 받으면 생중계도 해요.</li><li>인기 헌터는 연예인 못지않게 유명하지만, 모든 헌터가 그런 건 아니에요.</li></ul>`},
+{n:3,name:'게이트와 던전',body:`<p class="zlead">게이트는 다른 세계로 통하는 문이 아닙니다. 비정상적으로 응집된 마나가 만들어 내는 공간 이상 현상이며, 내부에는 현실과 분리된 독립 공간인 던전이 형성됩니다.</p>
+  <ol class="steps"><li><b>발생</b><span>대개 바로 들어갈 수 있어요</span></li><li><b>탐지·통제</b><span>주변을 막고 지켜봐요</span></li><li><b>조사</b><span>안을 먼저 살펴요</span></li><li><b>등급 판정</b><span>F부터 EX까지 매겨요</span></li><li><b>공략</b><span>보스를 쓰러뜨리거나 코어를 부숴요</span></li><li><b>폐쇄</b><span>시간이 지나면 무너져요</span></li></ol>
+  <dl class="facts"><dt>브레이크</dt><dd>몬스터가 밖으로 쏟아져 나와요</dd><dt>침식</dt><dd>던전의 환경이 현실로 번져 와요</dd><dt>주의</dt><dd>클리어해도 던전은 바로 사라지지 않아요. 제때 못 나오면 실종돼요.</dd></dl>`},
+{n:4,name:'관리청과 헌터 사회',body:`<p class="zlead">각성자 등록, 능력 검사, 게이트 통제와 재난 대응은 국가게이트·각성관리청이 담당합니다. 통칭 ‘관리청’. 현장 공략은 관리청과 계약·허가 관계에 있는 길드 및 독립 헌터가 주로 수행합니다.</p>
+  <ul class="chips"><li>각성자 등록</li><li>능력 검사</li><li>헌터 등급</li><li>게이트 조사·통제</li><li>재난 대응</li><li>길드 감독</li></ul>
+  <div class="rankline"><em>헌터 등급</em><em>낮음</em><i>F</i><i>E</i><i>D</i><i>C</i><i>B</i><i>A</i><i>S</i><em>높음</em></div>
+  <p class="more">등급은 관리청이 매긴 공식 평가일 뿐이에요. 실제로 얼마나 강한지, 얼마나 유명한지는 또 다른 이야기예요.</p>`},
+{n:5,name:'메이저 아르카나',body:`<p class="zlead">0 THE FOOL부터 21 THE WORLD까지 스물두 개의 메이저 아르카나에는 각각 한 명의 홀더가 존재합니다. 현재 스물두 자리 모두 첫 세대 홀더가 확인된 상태입니다.</p>
+  <ul class="tick"><li>카드의 주인, 홀더는 신도 괴물도 아닌 사람이에요.</li><li>홀더마다 손에 쥘 수 있는 실물 카드가 있어요.</li><li>카드 번호가 높다고 더 강한 건 아니에요.</li><li>아르카나라고 해서 등급이 저절로 높아지지도 않아요.</li></ul>
+  <p class="more"><a href="#characters" data-view-link="characters">카드 보러 가기</a><br>더 깊은 이야기는 <a href="#guide" data-view-link="guide" data-tab="t-deep">플레이 가이드의 ‘아르카나 깊이 보기’</a>에 있어요. 스포일러가 있으니 원할 때만 열어 보세요.</p>`},
+{n:6,name:'해외와 국제',body:`<p class="zlead">게이트는 전 세계에서 열려요. 나라마다 자기 관리 기관이 있고, 해외에도 이름난 길드가 많아요. 각 나라의 일은 결국 그 나라 기관이 정해요.</p>
+  <dl class="facts"><dt>뱅가드</dt><dd>미국 · 세계에서 가장 큰 민간 헌터 기업</dd><dt>야타가라스</dt><dd>일본 · 빠른 조사와 공략에 강한 소수 정예</dd><dt>천문</dt><dd>중국 · 대형 게이트와 집단전에 강한 거대 조직</dd><dt>크라운워치</dt><dd>영국 · 특이한 게이트와 오랜 탐사가 전문</dd><dt>국제협의회</dt><dd>나라끼리 정보를 나누고 공동 공략을 조율하는 곳</dd></dl>`}
+];
+function selectZone(n,focus){
+  const z=ZONES.find(x=>x.n===n)||ZONES[0];
+  $$('.mk').forEach(g=>g.classList.toggle('on',+g.dataset.zone===z.n));
+  $$('#zbtns button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.zone===z.n));
+  $('#zpanel').innerHTML=`<div class="panel"><p class="eyebrow" style="margin-bottom:.2rem">구역 ${z.n} / ${ZONES.length}</p><h3>${z.name}</h3><div class="z-body">${z.body}</div></div>`;
+}
+$('#zbtns').innerHTML=ZONES.map(z=>`<button type="button" data-zone="${z.n}" aria-pressed="false"><b>${z.n}</b>${z.name}</button>`).join('');
+$('#zbtns').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) selectZone(+b.dataset.zone);});
+$$('.mk').forEach(g=>{
+  g.addEventListener('click',()=>selectZone(+g.dataset.zone));
+  g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); selectZone(+g.dataset.zone); } });
+});
+selectZone(1);
+
+/* 정보창 시뮬레이터 */
+const S0=()=>({mana:100,fat:0,body:0,min:9*60,log:[],last:'능력을 쓰거나 쉬어 보세요. 숫자가 어떻게 바뀌는지 볼 수 있어요.'});
+let sim=S0();
+const BODY=['멀쩡함','다침','크게 다침'], BODYC=['ok','warn','bad'];
+function simLog(t){ sim.log.unshift(t); sim.log=sim.log.slice(0,5); }
+function simDraw(){
+  const clamp=v=>Math.max(0,Math.min(100,v)); sim.mana=clamp(sim.mana); sim.fat=clamp(sim.fat);
+  $('#bMana').style.setProperty('--v',sim.mana+'%'); $('#vMana').textContent=sim.mana;
+  $('#bFat').style.setProperty('--v',sim.fat+'%'); $('#bFat').classList.toggle('hi',sim.fat>=70); $('#vFat').textContent=sim.fat;
+  const pb=$('#vBody'); pb.textContent=BODY[sim.body]; pb.className='pill '+BODYC[sim.body];
+  const d=Math.floor(sim.min/1440)+1, h=Math.floor(sim.min%1440/60), m=sim.min%60;
+  $('#vTime').textContent=`${d}일차 ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+  let msg=sim.last;
+  $('#simMsg').textContent=msg;
+  $('#sUse').disabled = sim.mana<15 || sim.fat>=100;
+  $('#sForce').disabled = !(sim.mana<15);
+  $('#simLog').innerHTML=sim.log.map(x=>`<li>${esc(x)}</li>`).join('') || '<li>아직 한 일이 없어요</li>';
+}
+$('#sUse').addEventListener('click',()=>{
+  sim.mana-=15; sim.fat+=10; sim.min+=10; simLog('능력 쓰기 · 마나 -15, 피로 +10');
+  sim.last = sim.mana===0 ? '마나가 바닥났어요. 힘이 빠지고 머리가 어지러워요.' : (sim.mana<15 ? '마나가 거의 없어요. 한 번 더 쓰려면 몸이 대가를 치러야 해요.' : '능력을 썼어요. 마나가 줄고 피로가 쌓였어요.');
+  simDraw();
+});
+$('#sForce').addEventListener('click',()=>{
+  sim.mana=0; sim.fat+=35; sim.body=Math.min(2,sim.body+(sim.fat>=70?2:1)); sim.min+=10; simLog('무리해서 쓰기 · 몸을 다침');
+  sim.last = sim.body===2 ? '몸이 버티지 못했어요. 크게 다쳤고, 후유증이 남을 수도 있어요.' : '무리한 대가로 몸을 다쳤어요. 마나는 쉬면 돌아오지만 상처는 금방 낫지 않아요.';
+  simDraw();
+});
+$('#sRest').addEventListener('click',()=>{
+  const before=sim.fat;
+  sim.mana+=50; sim.fat-=25; sim.min+=480;
+  let note='8시간 푹 쉬었어요. 마나가 차고 피로도 조금 풀렸어요.';
+  if(sim.body>0){
+    if(before<=60){ sim.body-=1; note='8시간 푹 쉬었어요. 마나가 차고 다친 곳도 조금 나았어요.'; }
+    else note='8시간을 쉬었지만 너무 지쳐서 상처가 낫지 않았어요. 한 번 더 쉬어야 해요.';
+  }
+  sim.last=note; simLog('8시간 쉬기 · 마나 +50, 피로 -25'); simDraw();
+});
+$('#sReset').addEventListener('click',()=>{ sim=S0(); simDraw(); });
+simDraw();
+
+/* 페이지 전환 */
+const VIEWS=['intro','world','characters','guide'];
+function showView(v,tab){
+  if(!VIEWS.includes(v)) v='intro';
+  $$('.view').forEach(el=>{ el.hidden = el.dataset.view!==v; });
+  $$('.nav [data-view-link]').forEach(a=>{ if(a.classList.contains('brand')) return; a.setAttribute('aria-current', a.dataset.viewLink===v?'page':'false'); });
+  try{ if(location.hash!=='#'+v) history.replaceState(null,'','#'+v); }catch(err){}
+  if(tab){ const t=document.getElementById(tab); if(t) selectTab(t); }
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-view-link]'); if(!a) return;
+  e.preventDefault(); showView(a.dataset.viewLink,a.dataset.tab);
+});
+window.addEventListener('hashchange',()=>{ const v=location.hash.slice(1); if(VIEWS.includes(v)) showView(v); });
+showView(VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'intro');
+})();
+</script>
+</body>
+</html>
