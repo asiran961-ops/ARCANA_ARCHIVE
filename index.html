@@ -317,7 +317,7 @@ ul.roll{margin:0;padding:0}
 .sheet{max-width:1040px;margin-inline:auto;padding:8px clamp(16px,4vw,32px) calc(48px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:minmax(220px,320px) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:start}
 .stage{position:sticky;top:76px;min-width:0}
 .tilt{width:100%;transition:transform .9s cubic-bezier(.6,.05,.25,1)}
-.stage.is-rev .tilt{transform:rotate(180deg)}
+.stage.is-rev .tilt{transform:rotate(360deg)}
 .flip{position:relative;width:100%;aspect-ratio:7/12;perspective:1400px}
 .flip-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.5,.05,.2,1)}
 .flip.is-front .flip-in{transform:rotateY(180deg)}
@@ -440,7 +440,7 @@ footer.end .wrap{display:grid;gap:.5rem}
 .stage.is-rev .front .f-char .lay.up{opacity:0}
 .stage.is-rev .front .f-char .lay.dn{opacity:1}
 .stage.is-rev .front .f-char img{filter:drop-shadow(0 12px 24px rgba(112,0,24,.58))}
-.stage.is-rev .front .f-top,.stage.is-rev .front .f-base{transform:rotate(180deg)}
+.stage.is-rev .front .f-top,.stage.is-rev .front .f-base{transform:none}
 .stage.is-rev .front .f-name b,.stage.is-rev .front .f-holder{color:#ffd2dc}
 .stage.is-rev .front .f-name{color:#fff1f4}
 @media (max-width:760px){.front .f-top{top:5.5%;left:18.5%;right:18.5%;height:5%}.front .f-base{bottom:5%;left:15.5%;right:15.5%;height:5.6%}.front .f-holder{font-size:4.7cqw}.front .f-name{font-size:4.9cqw}}
