@@ -420,6 +420,8 @@ footer.end .wrap{display:grid;gap:.5rem}
 .front .f-char .lay{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:12% 5% 10%;transition:opacity .7s ease}
 .front .f-char .lay.dn{opacity:0}
 .front .f-char img{width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block;filter:drop-shadow(0 12px 20px rgba(0,0,0,.42))}
+.front.has-full-art .f-char .lay.up{padding:0;align-items:stretch}
+.front.has-full-art .f-char .lay.up img{width:100%;height:100%;object-fit:cover;object-position:center;filter:none}
 .front .f-char .ghost{width:66%;height:74%;align-self:flex-end;opacity:.62;filter:drop-shadow(0 10px 22px rgba(0,0,0,.55))}
 .front .f-frame{z-index:5;pointer-events:none;border:1px solid var(--gold);inset:2.6%}
 .front .f-frame::after{content:"";position:absolute;inset:2.4%;border:1px solid var(--gold-soft)}
@@ -817,18 +819,18 @@ const CONFIG = {
     7: './assets/front_temp/07_THE_CHARIOT.webp',
     8: './assets/front_temp/08_STRENGTH.webp',
     9: './assets/front_temp/09_THE_HERMIT.webp',
-    10: './10_WHEEL_OF_FORTUNE.webp',
-    11: './11_JUSTICE.webp',
-    12: './12_THE_HANGED_MAN.webp',
-    13: './13_DEATH.webp',
-    14: './14_TEMPERANCE.webp',
-    15: './15_THE_DEVIL.webp',
-    16: './16_THE_TOWER.webp',
-    17: './17_THE_STAR.webp',
-    18: './18_THE_MOON.webp',
-    19: './19_THE_SUN.webp',
-    20: './20_JUDGEMENT.webp',
-    21: './21_THE_WORLD.webp'
+    10: './assets/front_temp/10_WHEEL_OF_FORTUNE.webp',
+    11: './assets/front_temp/11_JUSTICE.webp',
+    12: './assets/front_temp/12_THE_HANGED_MAN.webp',
+    13: './assets/front_temp/13_DEATH.webp',
+    14: './assets/front_temp/14_TEMPERANCE.webp',
+    15: './assets/front_temp/15_THE_DEVIL.webp',
+    16: './assets/front_temp/16_THE_TOWER.webp',
+    17: './assets/front_temp/17_THE_STAR.webp',
+    18: './assets/front_temp/18_THE_MOON.webp',
+    19: './assets/front_temp/19_THE_SUN.webp',
+    20: './assets/front_temp/20_JUDGEMENT.webp',
+    21: './assets/front_temp/21_THE_WORLD.webp'
   },
   frontBackgrounds: {
   0: './assets/background/00_THE_FOOL.webp',
@@ -1006,9 +1008,10 @@ function cardFront(a){
   const h=HOLDERS[a.n], known=!!(h&&h.revealed), rh=356;
   const holderName=(CONFIG.showTopName && known) ? (h.name||h.alias||'') : '';
   const labelNum=CONFIG.useRomanOnFront ? a.roman : String(a.n);
-  const upBg=CONFIG.frontBackgrounds[a.n] || '';
+  const fullFront=!!CONFIG.tempFronts[a.n];
+  const upBg=fullFront ? '' : (CONFIG.frontBackgrounds[a.n] || '');
   const dnBg=CONFIG.reverseBackgrounds[a.n] || '';
-  const upImage=(h&&h.image) || CONFIG.characterImages[a.n] || '';
+  const upImage=CONFIG.tempFronts[a.n] || (h&&h.image) || CONFIG.characterImages[a.n] || '';
   const dnImage=(h&&h.reversed&&h.reversed.image) || CONFIG.reverseCharacterImages[a.n] || upImage;
   const fallbackUp=characterGhost(a.hue);
   const fallbackDn=characterGhost(rh);
@@ -1019,7 +1022,7 @@ function cardFront(a){
   const dnChar=charLayer(dnImage,fallbackDn,((h&&(h.name||h.alias))||a.title)+' (역방향)');
   const fv=CONFIG.frameImage ? `;--frame-img:url('${CONFIG.frameImage.replace(/'/g,'%27')}')` : '';
 
-  return `<div class="face front${CONFIG.frameImage?' has-frame':''}" style="--h:${a.hue};--rh:${rh}${fv}">
+  return `<div class="face front${CONFIG.frameImage?' has-frame':''}${fullFront?' has-full-art':''}" style="--h:${a.hue};--rh:${rh}${fv}">
     <div class="f-bg up">${upBg?`<img src="${esc(upBg)}" alt="">`:''}</div>
     <div class="f-bg dn">${dnBg?`<img src="${esc(dnBg)}" alt="" onerror="this.remove()">`:''}</div>
     <div class="rv-tint"></div>
