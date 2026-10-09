@@ -409,13 +409,17 @@ footer.end .wrap{display:grid;gap:.5rem}
 .eyebrow{font-family:var(--f-body);font-weight:600;font-size:.8rem}
 
 
-/* ── REBUILD: front card composition ── */
+/* ── REBUILD v2: unified front / upright + reversed artwork ── */
 .front{overflow:hidden;background:#070714}
 .front .f-bg,.front .f-char,.front .f-frame,.front .rv-tint{position:absolute;inset:0}
-.front .f-bg{z-index:0;background:radial-gradient(90% 70% at 50% 28%,hsl(var(--h) 32% 18%),hsl(var(--h) 38% 6%) 78%);overflow:hidden}
+.front .f-bg{z-index:0;overflow:hidden;transition:opacity .7s ease;background:radial-gradient(90% 70% at 50% 28%,hsl(var(--h) 32% 18%),hsl(var(--h) 38% 6%) 78%)}
+.front .f-bg.dn{opacity:0;background:radial-gradient(95% 75% at 50% 26%,#641425,#17050a 82%)}
 .front .f-bg img{width:100%;height:100%;object-fit:cover;display:block}
+.front .rv-tint{z-index:1;opacity:0;transition:opacity .7s ease;pointer-events:none;background:linear-gradient(180deg,rgba(126,8,30,.08),rgba(34,0,8,.26));mix-blend-mode:multiply}
 .front .f-char{z-index:2;display:flex;align-items:flex-end;justify-content:center;padding:12% 5% 10%;overflow:hidden}
-.front .f-char img{width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block}
+.front .f-char .lay{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:12% 5% 10%;transition:opacity .7s ease}
+.front .f-char .lay.dn{opacity:0}
+.front .f-char img{width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block;filter:drop-shadow(0 12px 20px rgba(0,0,0,.42))}
 .front .f-char .ghost{width:66%;height:74%;align-self:flex-end;opacity:.62;filter:drop-shadow(0 10px 22px rgba(0,0,0,.55))}
 .front .f-frame{z-index:5;pointer-events:none;border:1px solid var(--gold);inset:2.6%}
 .front .f-frame::after{content:"";position:absolute;inset:2.4%;border:1px solid var(--gold-soft)}
@@ -428,14 +432,15 @@ footer.end .wrap{display:grid;gap:.5rem}
 .front .f-name{font-family:var(--f-display);font-size:4.8cqw;letter-spacing:.05em;text-transform:uppercase;font-weight:600;color:var(--bone);line-height:1;white-space:nowrap}
 .front .f-name b{color:var(--gold);font-weight:600;margin-right:.32em}
 .front .f-num,.front .f-core,.front .f-win{display:none!important}
-.front.temp-front .f-bg{z-index:0}
-.front.temp-front .f-bg img{width:100%;height:100%;object-fit:cover;display:block}
-.front.temp-front .f-char,.front.temp-front .f-frame,.front.temp-front .rv-tint{display:none!important}
-.front.temp-front .f-top{display:none!important}
-.front.temp-front .f-base{z-index:7;bottom:3.55%;left:16%;right:16%;height:8.4%}
-.front.temp-front .f-name{font-size:4.9cqw;letter-spacing:.065em;text-shadow:0 2px 8px rgba(0,0,0,.78)}
-.front.temp-front .f-name b{min-width:2.15em;margin-right:.38em}
+.stage.is-rev .front .f-bg.up{opacity:0}
+.stage.is-rev .front .f-bg.dn{opacity:1}
+.stage.is-rev .front .rv-tint{opacity:1}
+.stage.is-rev .front .f-char .lay.up{opacity:0}
+.stage.is-rev .front .f-char .lay.dn{opacity:1}
+.stage.is-rev .front .f-char img{filter:drop-shadow(0 12px 24px rgba(112,0,24,.58))}
 .stage.is-rev .front .f-top,.stage.is-rev .front .f-base{transform:rotate(180deg)}
+.stage.is-rev .front .f-name b,.stage.is-rev .front .f-holder{color:#ffd2dc}
+.stage.is-rev .front .f-name{color:#fff1f4}
 @media (max-width:760px){.front .f-top{top:5.5%;left:18.5%;right:18.5%;height:5%}.front .f-base{bottom:5%;left:15.5%;right:15.5%;height:5.6%}.front .f-holder{font-size:4.7cqw}.front .f-name{font-size:4.9cqw}}
 
 </style>
@@ -848,7 +853,36 @@ const CONFIG = {
   19: './assets/background/19_THE_SUN.webp',
   20: './assets/background/20_JUDGEMENT.webp',
   21: './assets/background/21_THE_WORLD.webp'
-  }      // 번호별 전면 배경: {0:'...', 1:'...', ... 21:'...'}
+  },
+  reverseBackgrounds: {
+    0: './assets/background_reverse/00_THE_FOOL_REVERSED.webp',
+    1: './assets/background_reverse/01_THE_MAGICIAN_REVERSED.webp',
+    2: './assets/background_reverse/02_THE_HIGH_PRIESTESS_REVERSED.webp',
+    3: './assets/background_reverse/03_THE_EMPRESS_REVERSED.webp',
+    4: './assets/background_reverse/04_THE_EMPEROR_REVERSED.webp',
+    5: './assets/background_reverse/05_THE_HIEROPHANT_REVERSED.webp',
+    6: './assets/background_reverse/06_THE_LOVERS_REVERSED.webp',
+    7: './assets/background_reverse/07_THE_CHARIOT_REVERSED.webp',
+    8: './assets/background_reverse/08_STRENGTH_REVERSED.webp',
+    9: './assets/background_reverse/09_THE_HERMIT_REVERSED.webp',
+    10: './assets/background_reverse/10_WHEEL_OF_FORTUNE_REVERSED.webp',
+    11: './assets/background_reverse/11_JUSTICE_REVERSED.webp',
+    12: './assets/background_reverse/12_THE_HANGED_MAN_REVERSED.webp',
+    13: './assets/background_reverse/13_DEATH_REVERSED.webp',
+    14: './assets/background_reverse/14_TEMPERANCE_REVERSED.webp',
+    15: './assets/background_reverse/15_THE_DEVIL_REVERSED.webp',
+    16: './assets/background_reverse/16_THE_TOWER_REVERSED.webp',
+    17: './assets/background_reverse/17_THE_STAR_REVERSED.webp',
+    18: './assets/background_reverse/18_THE_MOON_REVERSED.webp',
+    19: './assets/background_reverse/19_THE_SUN_REVERSED.webp',
+    20: './assets/background_reverse/20_JUDGEMENT_REVERSED.webp',
+    21: './assets/background_reverse/21_THE_WORLD_REVERSED.webp'
+  },
+  characterImages: {
+    1: './assets/character/01_THE_MAGICIAN.webp'
+  },
+  reverseCharacterImages: {
+  }
 };
 
 /* ───────────────────────── 아르카나 22종 (고정) ───────────────────────── */
@@ -969,27 +1003,27 @@ function characterGhost(h){
   </svg>`;
 }
 function cardFront(a){
-  const h=HOLDERS[a.n], known=!!(h&&h.revealed), rh=(a.hue+180)%360;
-  const holderName=(CONFIG.showTopName && known) ? (h.name||h.alias||'UNNAMED') : '';
+  const h=HOLDERS[a.n], known=!!(h&&h.revealed), rh=356;
+  const holderName=(CONFIG.showTopName && known) ? (h.name||h.alias||'') : '';
   const labelNum=CONFIG.useRomanOnFront ? a.roman : String(a.n);
-  const tempFront=!known && CONFIG.tempFronts && CONFIG.tempFronts[a.n] ? CONFIG.tempFronts[a.n] : '';
-  const bg=CONFIG.frontBackgrounds[a.n] || '';
-  const upChar=known&&h.image ? `<img src="${esc(h.image)}" alt="${esc(h.name||h.alias||a.title)}">` : characterGhost(a.hue);
-  const rvChar=known&&h.reversed&&h.reversed.image ? `<img src="${esc(h.reversed.image)}" alt="${esc(h.name||h.alias||a.title)} (역방향)">` : upChar;
+  const upBg=CONFIG.frontBackgrounds[a.n] || '';
+  const dnBg=CONFIG.reverseBackgrounds[a.n] || '';
+  const upImage=(h&&h.image) || CONFIG.characterImages[a.n] || '';
+  const dnImage=(h&&h.reversed&&h.reversed.image) || CONFIG.reverseCharacterImages[a.n] || upImage;
+  const fallbackUp=characterGhost(a.hue);
+  const fallbackDn=characterGhost(rh);
+  const charLayer=(src,fallback,alt)=>src
+    ? `<img src="${esc(src)}" alt="${esc(alt)}" onload="if(this.nextElementSibling)this.nextElementSibling.style.display='none'" onerror="this.remove()">${fallback}`
+    : fallback;
+  const upChar=charLayer(upImage,fallbackUp,(h&&(h.name||h.alias))||a.title);
+  const dnChar=charLayer(dnImage,fallbackDn,((h&&(h.name||h.alias))||a.title)+' (역방향)');
   const fv=CONFIG.frameImage ? `;--frame-img:url('${CONFIG.frameImage.replace(/'/g,'%27')}')` : '';
 
-  if(tempFront){
-    return `<div class="face front temp-front" style="--h:${a.hue};--rh:${rh}">
-      <div class="f-bg"><img src="${esc(tempFront)}" alt=""></div>
-      <div class="f-top"></div>
-      <div class="f-base"><div class="f-name"><b>${esc(labelNum)}</b>${esc(a.title.toUpperCase())}</div></div>
-    </div>`;
-  }
-
   return `<div class="face front${CONFIG.frameImage?' has-frame':''}" style="--h:${a.hue};--rh:${rh}${fv}">
+    <div class="f-bg up">${upBg?`<img src="${esc(upBg)}" alt="">`:''}</div>
+    <div class="f-bg dn">${dnBg?`<img src="${esc(dnBg)}" alt="" onerror="this.remove()">`:''}</div>
     <div class="rv-tint"></div>
-    <div class="f-bg">${bg?`<img src="${esc(bg)}" alt="">`:''}</div>
-    <div class="f-char"><div class="lay up">${upChar}</div><div class="lay dn">${rvChar}</div></div>
+    <div class="f-char"><div class="lay up">${upChar}</div><div class="lay dn">${dnChar}</div></div>
     <div class="f-frame"></div>
     <div class="f-top"><div class="f-holder">${esc(holderName)}</div></div>
     <div class="f-base"><div class="f-name"><b>${esc(labelNum)}</b>${esc(a.title.toUpperCase())}</div></div>
@@ -1085,7 +1119,7 @@ function dossierHTML(a){
       <p class="holder">${who}</p>
       <div class="mode" role="group" aria-label="열람 모드">
         <button type="button" data-mode="up" aria-pressed="${!rev}">정방향</button>
-        <button type="button" class="r" data-mode="rev" aria-pressed="${rev}" ${known?'':'disabled title="공개된 카드만 역방향을 볼 수 있어요"'}>역방향</button>
+        <button type="button" class="r" data-mode="rev" aria-pressed="${rev}">역방향</button>
       </div></div>
     <div class="d-body">${body}</div>`;
 }
@@ -1096,7 +1130,7 @@ function paint(reflip){
   stage.classList.toggle('is-rev', mode==='rev');
   $('#hint').textContent = mode==='rev'
     ? '지금 역방향 기록을 보고 있어요.'
-    : (HOLDERS[a.n]&&HOLDERS[a.n].revealed ? '' : '아직 공개되지 않아 실루엣만 보여요.');
+    : ((CONFIG.characterImages&&CONFIG.characterImages[a.n]) ? '' : (HOLDERS[a.n]&&HOLDERS[a.n].revealed ? '' : '아직 공개되지 않아 실루엣만 보여요.'));
   dossier.innerHTML = dossierHTML(a);
   if(reflip){
     flip.classList.add('nof'); flip.classList.remove('is-front');
