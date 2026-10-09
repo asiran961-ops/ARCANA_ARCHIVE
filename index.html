@@ -458,6 +458,8 @@ footer.end .wrap{display:grid;gap:.5rem}
 .roll.is-rev .cap .st.on{color:#f0a3b6}
 .roll.is-rev .cap .st.on::before{background:var(--rev);border-color:var(--rev)}
 @media(prefers-reduced-motion:reduce){.card-back>img,.card-back>svg,.card-back::after{transition:none}}
+.roll.is-rev .card-back.native-reverse>img,.stage.is-rev .card-back.native-reverse>img{filter:none}
+.roll.is-rev .card-back.native-reverse::after,.stage.is-rev .card-back.native-reverse::after{opacity:0}
 </style>
 </head>
 <body>
@@ -799,6 +801,30 @@ footer.end .wrap{display:grid;gap:.5rem}
 const CONFIG = {
   frameImage: './assets/frame/FRONT_FRAME.png',          // 공통 전면 프레임 PNG (투명)
   sharedBack: '',           // 공통 후면을 쓸 경우
+  reverseBackImages: {
+    0: './00_THE_FOOL_REVERSED.webp',
+    1: './01_THE_MAGICIAN_REVERSED.webp',
+    2: './02_THE_HIGH_PRIESTESS_REVERSED.webp',
+    3: './03_THE_EMPRESS_REVERSED.webp',
+    4: './04_THE_EMPEROR_REVERSED.webp',
+    5: './05_THE_HIEROPHANT_REVERSED.webp',
+    6: './06_THE_LOVERS_REVERSED.webp',
+    7: './07_THE_CHARIOT_REVERSED.webp',
+    8: './08_STRENGTH_REVERSED.webp',
+    9: './09_THE_HERMIT_REVERSED.webp',
+    10: './10_WHEEL_OF_FORTUNE_REVERSED.webp',
+    11: './11_JUSTICE_REVERSED.webp',
+    12: './12_THE_HANGED_MAN_REVERSED.webp',
+    13: './13_DEATH_REVERSED.webp',
+    14: './14_TEMPERANCE_REVERSED.webp',
+    15: './15_THE_DEVIL_REVERSED.webp',
+    16: './16_THE_TOWER_REVERSED.webp',
+    17: './17_THE_STAR_REVERSED.webp',
+    18: './18_THE_MOON_REVERSED.webp',
+    19: './19_THE_SUN_REVERSED.webp',
+    20: './20_JUDGEMENT_REVERSED.webp',
+    21: './21_THE_WORLD_REVERSED.webp'
+  },
   backImages: {
   0: './assets/back/00_THE_FOOL.webp',
   1: './assets/back/01_THE_MAGICIAN.webp',
@@ -1000,9 +1026,11 @@ function backSVG(a){
   <g transform="translate(77 152) scale(.56)" stroke="hsl(${h} 68% 72%)" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">${GL[a.n]}</g>
   </svg>`;
 }
-function cardBack(a){
-  const src = CONFIG.backImages[a.n] || CONFIG.sharedBack;
-  return `<div class="card-back">${src ? `<img src="${esc(src)}" alt="아르카나 카드 후면">` : backSVG({...a,hue:225})}</div>`;
+function cardBack(a,orientation='up'){
+  const reversed=orientation==='rev';
+  const reverseSrc=reversed && CONFIG.reverseBackImages[a.n];
+  const src=reverseSrc || CONFIG.backImages[a.n] || CONFIG.sharedBack;
+  return `<div class="card-back${reverseSrc?' native-reverse':''}">${src ? `<img src="${esc(src)}" alt="아르카나 카드 후면 · ${reversed?'역방향':'정방향'}">` : backSVG({...a,hue:reversed?356:225})}</div>`;
 }
 
 function silhouette(h,lit){
@@ -1151,7 +1179,7 @@ function paint(reflip){
   dossier.innerHTML = dossierHTML(a);
   if(reflip){
     flip.classList.add('nof'); flip.classList.remove('is-front');
-    flipIn.innerHTML = `<div class="face back-face" style="border-radius:7px;overflow:hidden">${cardBack(a)}</div>${cardFront(a)}`;
+    flipIn.innerHTML = `<div class="face back-face" style="border-radius:7px;overflow:hidden">${cardBack(a,mode)}</div>${cardFront(a)}`;
     void flip.offsetWidth; flip.classList.remove('nof');
     clearTimeout(paint.t); paint.t = setTimeout(()=>flip.classList.add('is-front'),160);
   }
@@ -1180,6 +1208,7 @@ $('#archiveMode').addEventListener('click',e=>{
   $$('.card',roll).forEach(button=>{
     const a=ARCANA[+button.dataset.n];
     button.setAttribute('aria-label',`${a.n} ${a.ko} (${a.title}) ${label} 프로필 열람`);
+    $('.ci',button).innerHTML=cardBack(a,mode);
     const image=$('.card-back img',button);
     if(image) image.alt='아르카나 카드 후면 · '+label;
   });
