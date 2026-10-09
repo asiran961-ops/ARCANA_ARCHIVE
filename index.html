@@ -445,6 +445,19 @@ footer.end .wrap{display:grid;gap:.5rem}
 .stage.is-rev .front .f-name{color:#fff1f4}
 @media (max-width:760px){.front .f-top{top:5.5%;left:18.5%;right:18.5%;height:5%}.front .f-base{bottom:5%;left:15.5%;right:15.5%;height:5.6%}.front .f-holder{font-size:4.7cqw}.front .f-name{font-size:4.9cqw}}
 
+.archive-mode{margin-top:0}
+.archive-mode button[data-mode="up"][aria-pressed="true"]{background:#385d9f;color:#f5f8ff}
+.archive-hint{font-size:.82rem;color:var(--mist);margin:-6px 0 22px}
+.card-back{position:absolute;inset:0;overflow:hidden;background:#0b1430}
+.card-back>img,.card-back>svg{width:100%;height:100%;display:block;object-fit:cover;transition:filter .65s ease}
+.card-back::after{content:"";position:absolute;inset:0;pointer-events:none;background:#ba1539;mix-blend-mode:color;opacity:0;transition:opacity .65s ease}
+.roll.is-rev .card-back>img,.roll.is-rev .card-back>svg,.stage.is-rev .card-back>img,.stage.is-rev .card-back>svg{filter:hue-rotate(125deg) saturate(1.25)}
+.roll.is-rev .card-back::after,.stage.is-rev .card-back::after{opacity:.8}
+.roll.is-rev .card .ci{box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 0 1px rgba(208,81,111,.45)}
+.roll.is-rev .card:hover .ci,.roll.is-rev .card:focus-visible .ci{box-shadow:0 18px 38px rgba(0,0,0,.65),0 0 24px rgba(208,45,76,.38),0 0 0 1px var(--rev)}
+.roll.is-rev .cap .st.on{color:#f0a3b6}
+.roll.is-rev .cap .st.on::before{background:var(--rev);border-color:var(--rev)}
+@media(prefers-reduced-motion:reduce){.card-back>img,.card-back>svg,.card-back::after{transition:none}}
 </style>
 </head>
 <body>
@@ -586,12 +599,16 @@ footer.end .wrap{display:grid;gap:.5rem}
     <div class="vhead">
       <p class="eyebrow">등장인물</p>
       <h2>메이저 아르카나 22</h2>
-      <p class="lead">카드를 선택하면 홀더의 공개 기록을 열람할 수 있습니다. 미공개 카드는 기본 정보만 표시됩니다.</p>
+      <p class="lead">정방향 또는 역방향을 선택한 뒤 카드를 누르면, 해당 상태의 캐릭터 프로필을 열람할 수 있습니다. 미공개 기록은 기본 정보만 표시됩니다.</p>
     </div>
     <div class="rollbar">
       <span class="count" id="count"></span>
-      <span>공개된 카드에서는 정방향과 역방향 기록을 전환해 확인할 수 있습니다.</span>
+      <div class="mode archive-mode" id="archiveMode" role="group" aria-label="카드 방향 선택">
+        <button type="button" data-mode="up" aria-pressed="true" aria-controls="roll">정방향</button>
+        <button type="button" class="r" data-mode="rev" aria-pressed="false" aria-controls="roll">역방향</button>
+      </div>
     </div>
+    <p class="archive-hint" id="archiveHint" aria-live="polite">정방향 · 카드를 선택해 프로필을 확인하세요.</p>
     <ul class="roll" id="roll"></ul>
   </div>
 </div>
@@ -985,7 +1002,7 @@ function backSVG(a){
 }
 function cardBack(a){
   const src = CONFIG.backImages[a.n] || CONFIG.sharedBack;
-  return src ? `<img src="${esc(src)}" alt="아르카나 카드 후면">` : backSVG(a);
+  return `<div class="card-back">${src ? `<img src="${esc(src)}" alt="아르카나 카드 후면">` : backSVG({...a,hue:225})}</div>`;
 }
 
 function silhouette(h,lit){
@@ -1120,10 +1137,7 @@ function dossierHTML(a){
       <h3 id="mTitle">${esc(a.title)}</h3>
       <p class="kname">${esc(a.ko)}</p>
       <p class="holder">${who}</p>
-      <div class="mode" role="group" aria-label="열람 모드">
-        <button type="button" data-mode="up" aria-pressed="${!rev}">정방향</button>
-        <button type="button" class="r" data-mode="rev" aria-pressed="${rev}">역방향</button>
-      </div></div>
+      </div>
     <div class="d-body">${body}</div>`;
 }
 
@@ -1143,7 +1157,7 @@ function paint(reflip){
   }
 }
 function openModal(n){
-  cur=n; mode='up'; lastFocus=document.activeElement;
+  cur=n; lastFocus=document.activeElement;
   modal.hidden=false; document.body.style.overflow='hidden'; modal.scrollTop=0;
   paint(true); $('#mClose').focus({preventScroll:true});
 }
@@ -1151,15 +1165,24 @@ function closeModal(){
   modal.hidden=true; document.body.style.overflow='';
   if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
 }
-function step(d){ cur=(cur+d+22)%22; mode='up'; modal.scrollTop=0; paint(true); }
+function step(d){ cur=(cur+d+22)%22; modal.scrollTop=0; paint(true); }
 $('#mClose').addEventListener('click',closeModal);
 $('#mPrev').addEventListener('click',()=>step(-1));
 $('#mNext').addEventListener('click',()=>step(1));
 modal.addEventListener('click',e=>{ if(e.target===modal) closeModal(); });
-dossier.addEventListener('click',e=>{
+$('#archiveMode').addEventListener('click',e=>{
   const b=e.target.closest('[data-mode]'); if(!b||b.disabled) return;
-  mode=b.dataset.mode; paint(false);
-  const nb=$(`[data-mode="${mode}"]`,dossier); if(nb) nb.focus({preventScroll:true});
+  mode=b.dataset.mode;
+  const rev=mode==='rev', label=rev?'역방향':'정방향';
+  roll.classList.toggle('is-rev',rev);
+  $$('[data-mode]',$('#archiveMode')).forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));
+  $('#archiveHint').textContent=label+' · 카드를 선택해 프로필을 확인하세요.';
+  $$('.card',roll).forEach(button=>{
+    const a=ARCANA[+button.dataset.n];
+    button.setAttribute('aria-label',`${a.n} ${a.ko} (${a.title}) ${label} 프로필 열람`);
+    const image=$('.card-back img',button);
+    if(image) image.alt='아르카나 카드 후면 · '+label;
+  });
 });
 document.addEventListener('keydown',e=>{
   if(modal.hidden) return;
