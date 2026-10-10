@@ -288,6 +288,7 @@ ul.roll{margin:0;padding:0}
 .front .f-frame{position:absolute;inset:2.6%;border:1px solid var(--gold);pointer-events:none}
 .front .f-frame::after{content:"";position:absolute;inset:2.4%;border:1px solid var(--gold-soft)}
 .front.has-frame .f-frame{border:0;background:var(--frame-img) center/100% 100% no-repeat}.front.has-frame .f-frame::after{display:none}
+.stage.is-rev .front.has-frame .f-frame{background-image:var(--reverse-frame-img,var(--frame-img))}
 .front .f-base{position:absolute;left:8%;right:8%;bottom:5%;height:17.5%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5cqw;text-align:center}
 .front .f-base svg{width:10cqw;height:10cqw;color:hsl(var(--h) 70% 68%);stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .front .f-name{font-family:var(--f-display);font-size:calc(var(--fs,8)*1cqw);letter-spacing:.14em;text-transform:uppercase;font-weight:600;line-height:1.12;color:var(--bone);text-wrap:balance}
@@ -800,7 +801,8 @@ footer.end .wrap{display:grid;gap:.5rem}
    frontBackgrounds : 카드별 전면 배경 이미지. 인물은 HOLDERS[n].image, 프레임은 frameImage로 별도 합성합니다.
    이미지를 비워 두면 기본 도안/그라데이션이 사용됩니다. */
 const CONFIG = {
-  frameImage: './assets/frame/FRONT_FRAME.png',          // 공통 전면 프레임 PNG (투명)
+  frameImage: './assets/frame/FRONT_FRAME.png',
+  reverseFrameImage: './assets/frame/REVERSE_FRAME.png',          // 공통 전면 프레임 PNG (투명)
   sharedBack: '',           // 공통 후면을 쓸 경우
   reverseBackImages: {
     0: './00_THE_FOOL_REVERSED.webp',
@@ -1066,7 +1068,7 @@ function cardFront(a){
     : fallback;
   const upChar=charLayer(upImage,fallbackUp,(h&&(h.name||h.alias))||a.title);
   const dnChar=charLayer(dnImage,fallbackDn,((h&&(h.name||h.alias))||a.title)+' (역방향)');
-  const fv=CONFIG.frameImage ? `;--frame-img:url('${CONFIG.frameImage.replace(/'/g,'%27')}')` : '';
+  const fv=CONFIG.frameImage ? `;--frame-img:url('${CONFIG.frameImage.replace(/'/g,'%27')}');--reverse-frame-img:url('${CONFIG.reverseFrameImage.replace(/'/g,'%27')}')` : '';
 
   return `<div class="face front${CONFIG.frameImage?' has-frame':''}${fullFront?' has-full-art':''}" style="--h:${a.hue};--rh:${rh}${fv}">
     <div class="f-bg up">${upBg?`<img src="${esc(upBg)}" alt="">`:''}</div>
