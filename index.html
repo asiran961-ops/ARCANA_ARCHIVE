@@ -421,8 +421,9 @@ footer.end .wrap{display:grid;gap:.5rem}
 .front .f-char .lay{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:12% 5% 10%;transition:opacity .7s ease}
 .front .f-char .lay.dn{opacity:0}
 .front .f-char img{width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block;filter:drop-shadow(0 12px 20px rgba(0,0,0,.42))}
-.front.has-full-art .f-char .lay.up{inset:12% 9% 12%;padding:0;align-items:center}
-.front.has-full-art .f-char .lay.up img{width:100%;height:100%;object-fit:contain;object-position:center;filter:none}
+.front.has-full-art .f-char .lay.up,.front.has-full-art .f-char .lay.dn{inset:15% 11% 15%;padding:0;align-items:center;justify-content:center}
+.front.has-full-art .f-char .lay.up img,.front.has-full-art .f-char .lay.dn img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;filter:none}
+.stage.is-rev .front.has-full-art .f-char img{filter:none}
 .front .f-char .ghost{width:66%;height:74%;align-self:flex-end;opacity:.62;filter:drop-shadow(0 10px 22px rgba(0,0,0,.55))}
 .front .f-frame{z-index:5;pointer-events:none;border:1px solid var(--gold);inset:2.6%}
 .front .f-frame::after{content:"";position:absolute;inset:2.4%;border:1px solid var(--gold-soft)}
