@@ -6,7 +6,7 @@
     "category": "인간형 · 근접전 · 중장갑",
     "habitat": "폐성 · 고대 전장",
     "image": "assets/monsters/M01.webp",
-    "published": false
+    "published": true
   },
   {
     "id": "M02",
@@ -15,7 +15,7 @@
     "category": "구조체 · 방어 · 광역 충격",
     "habitat": "석조 신전 · 지하 유적",
     "image": "assets/monsters/M02.webp",
-    "published": false
+    "published": true
   },
   {
     "id": "M03",
@@ -24,7 +24,7 @@
     "category": "마수형 · 고속 이동 · 추적",
     "habitat": "설원 · 빙결 동굴",
     "image": "assets/monsters/M03.webp",
-    "published": false
+    "published": true
   },
   {
     "id": "M04",
@@ -33,7 +33,7 @@
     "category": "천체 기계형 · 공간 교란",
     "habitat": "천문대 · 부유 유적",
     "image": "assets/monsters/M04.webp",
-    "published": false
+    "published": true
   },
   {
     "id": "M05",
@@ -42,7 +42,7 @@
     "category": "용종 · 대형 · 광역 공격",
     "habitat": "심층 동굴 · 용의 성소",
     "image": "assets/monsters/M05.webp",
-    "published": false
+    "published": true
   },
   {
     "id": "M06",
@@ -51,7 +51,7 @@
     "category": "신수형 · 식생 · 영역 장악",
     "habitat": "마나 삼림 · 고대 숲",
     "image": "assets/monsters/M06.webp",
-    "published": false
+    "published": true
   },
   {
     "id": "M07",
@@ -60,7 +60,7 @@
     "category": "언데드 · 리치 · 마나 공격",
     "habitat": "마탑 · 의식의 전당",
     "image": "assets/monsters/M07.webp",
-    "published": false
+    "published": true
   },
   {
     "id": "M08",
@@ -69,6 +69,6 @@
     "category": "신조형 · 화염 · 공중 전투",
     "habitat": "태양 신전 · 화산 지대",
     "image": "assets/monsters/M08.webp",
-    "published": false
+    "published": true
   }
 ]

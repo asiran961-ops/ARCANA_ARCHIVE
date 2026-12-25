@@ -4,4 +4,4 @@ Expected paths: `M01.webp`–`M08.webp`. Each asset should be alpha-transparent 
 
 M07 is **Lich / Undead**, not a magical construct.
 
-The source transparent images are not yet committed to this branch. Do not mark images as published until files exist.
+All eight source transparent images are committed as M01.webp–M08.webp (832 × 1216 RGBA). Original file bytes retained.
